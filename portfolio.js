@@ -468,6 +468,75 @@
   document
     .querySelector('.skip')
     .addEventListener('click', () => $('main').focus({ preventScroll: true }));
+
+  // Project filters, carousel navigation and detail dialogs.
+  const projectRoot = document.getElementById('portfolio-projects');
+  if (projectRoot) {
+    const cards = [...projectRoot.querySelectorAll('.project-card')];
+    const filters = projectRoot.querySelector('.filters');
+    const controls = projectRoot.querySelector('.deck-controls');
+    const indexBar = projectRoot.querySelector('.project-index');
+    const position = document.getElementById('project-position');
+    const previous = document.getElementById('project-prev');
+    const next = document.getElementById('project-next');
+    const detailButtons = projectRoot.querySelectorAll('[data-details]');
+    let category = 'all', active = 0;
+    const visibleCards = () => cards.filter(card => category === 'all' || card.dataset.category === category);
+    function renderProjects() {
+      const visible = visibleCards();
+      if (active >= visible.length) active = 0;
+      cards.forEach(card => {
+        const shown = visible.includes(card);
+        card.hidden = !shown;
+        card.classList.toggle('is-active', shown && visible.indexOf(card) === active);
+      });
+      if (position) position.textContent = visible.length ? String(active + 1).padStart(2,'0') + ' / ' + String(visible.length).padStart(2,'0') : '00 / 00';
+      if (previous) previous.disabled = visible.length < 2;
+      if (next) next.disabled = visible.length < 2;
+      if (indexBar) {
+        indexBar.replaceChildren();
+        visible.forEach((card,i) => {
+          const button=document.createElement('button');
+          button.type='button'; button.textContent=String(i+1).padStart(2,'0');
+          button.setAttribute('aria-label','Show '+(card.querySelector('h3')?.textContent||'project'));
+          button.setAttribute('aria-pressed',String(i===active));
+          button.addEventListener('click',()=>{active=i;renderProjects();});
+          indexBar.append(button);
+        });
+      }
+    }
+    if (filters) {
+      filters.hidden=false;
+      filters.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+        category=button.dataset.filter; active=0;
+        filters.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+        renderProjects();
+      }));
+    }
+    if (controls) controls.hidden=false;
+    if (indexBar) indexBar.hidden=false;
+    previous?.addEventListener('click',()=>{const n=visibleCards().length;if(n){active=(active+n-1)%n;renderProjects();}});
+    next?.addEventListener('click',()=>{const n=visibleCards().length;if(n){active=(active+1)%n;renderProjects();}});
+    detailButtons.forEach(button=>{button.hidden=false;button.addEventListener('click',()=>{
+      const card=button.closest('.project-card'), title=card.querySelector('h3')?.textContent||'Project details';
+      const dialog=document.createElement('dialog'); dialog.className='project-detail-dialog';
+      const head=document.createElement('div');head.className='dialog-heading';
+      const eyebrow=document.createElement('p');eyebrow.className='eyebrow';eyebrow.textContent='BEHIND THE BUILD';
+      const close=document.createElement('button');close.type='button';close.textContent='Close ×';close.addEventListener('click',()=>dialog.close());
+      head.append(eyebrow,close);
+      const heading=document.createElement('h2');heading.textContent=title;
+      const description=document.createElement('p');description.textContent=card.querySelector('.project-copy p')?.textContent||'';
+      const link=card.querySelector('.project-links a')?.cloneNode(true);
+      dialog.append(head,heading,description);if(link)dialog.append(link);
+      dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+      dialog.addEventListener('close',()=>dialog.remove());
+      document.body.append(dialog);dialog.showModal();
+    });});
+    const deck=projectRoot.querySelector('.project-deck');
+    deck?.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next?.click();if(e.key==='ArrowLeft')previous?.click();});
+    renderProjects();
+  }
+
   root.classList.add('is-enhanced');
   resizeCanvas();
   applyMotion();
