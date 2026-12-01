@@ -544,6 +544,18 @@
       .week-card { padding:18px; }
     }
 
+  
+    .personal-site-card {
+      display:flex; align-items:center; justify-content:space-between; gap:28px;
+      margin:28px 0 12px; padding:30px 34px; background:#f0efff;
+      border:1px solid #e2e0ff; border-radius:20px;
+    }
+    .personal-site-card h2 { margin:0 0 8px; color:#171923; font-size:clamp(23px,3vw,30px); letter-spacing:-.8px; }
+    .personal-site-card p:not(.section-kicker) { max-width:620px; margin:0; color:#626779; font-size:14px; line-height:1.8; }
+    .personal-site-card a { flex:0 0 auto; display:inline-flex; align-items:center; gap:12px; padding:13px 19px; border-radius:999px; background:#171923; color:#fff; text-decoration:none; font-size:13px; font-weight:800; }
+    .personal-site-card a:hover { background:#39345f; }
+    @media (max-width:760px) { .personal-site-card { align-items:flex-start; flex-direction:column; padding:25px 22px; } }
+
   </style>
 </head>
 <body>
@@ -558,6 +570,7 @@
         <a href="#work">Work</a>
         <a href="#assignments">Coursework</a>
         <a href="#about">About</a>
+        <a href="personal-portfolio/">Personal Portfolio</a>
         <a class="repo-link" href="https://github.com/vishal01-max" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
@@ -570,6 +583,7 @@
       <p class="hero-copy">I’m Vishal Bohara, an undergraduate student at Gachon University exploring software development, AI and the web. This is where I share the projects I build, the skills I practise and the progress behind them.</p>
       <div class="hero-actions">
         <a class="button button-light" href="#work">Explore my work ↘</a>
+        <a class="button button-outline" href="personal-portfolio/">Personal Portfolio ↗</a>
         <a class="button button-outline" href="https://github.com/vishal01-max" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a>
       </div>
     </div>
@@ -590,6 +604,15 @@
         <p>This portfolio brings together my university coursework and independent experiments in one place. I enjoy taking a concept, turning it into something people can interact with, and improving it through testing and feedback.</p>
       </div>
       <div class="intro-note"><strong>Currently exploring</strong><br>Frontend development · React · JavaScript · APIs · Accessibility · Software and AI</div>
+    </section>
+
+    <section class="personal-site-card" aria-labelledby="personal-site-title">
+      <div>
+        <p class="section-kicker">Personal website</p>
+        <h2 id="personal-site-title">Beyond the coursework.</h2>
+        <p>Explore my personal portfolio for a closer look at who I am, my experience, projects, skills and what I’m working towards.</p>
+      </div>
+      <a href="personal-portfolio/">Visit my personal portfolio <span aria-hidden="true">↗</span></a>
     </section>
 
     <section class="project-section" id="work" aria-labelledby="work-title">
