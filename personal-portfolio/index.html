@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vishal Bohara — software and AI development student at Gachon University. Selected projects, skills and contact.">
+  <meta name="theme-color" content="#171717">
+  <title>Vishal Bohara — Personal Portfolio</title>
+  <style>
+    :root{--bg:#f4f3ef;--paper:#fbfaf7;--ink:#171717;--muted:#686761;--line:#d9d7d0;--accent:#b9f36a;--dark:#20211f;--max:1180px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+    a{color:inherit}button,a{-webkit-tap-highlight-color:transparent}
+    a:focus-visible,button:focus-visible{outline:3px solid #668d31;outline-offset:4px}
+    .skip{position:absolute;top:-60px;left:16px;background:var(--accent);padding:10px 14px;z-index:20}.skip:focus{top:12px}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(244,243,239,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{max-width:var(--max);margin:auto;padding:0 28px;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:900;letter-spacing:-.7px;text-decoration:none;font-size:17px}.brand span{color:#777}
+    .navlinks{display:flex;align-items:center;gap:28px}.navlinks a{text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.navlinks a:hover{opacity:.55}
+    .navlinks .contact-link{padding:10px 16px;background:var(--ink);color:white;border-radius:30px}
+    .menu{display:none;border:0;background:none;font-size:24px}
+    main{max-width:var(--max);margin:auto;padding:0 28px}
+    .hero{min-height:640px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:50px;padding:85px 0 90px}
+    .eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+    .eyebrow:before{content:"";width:28px;height:2px;background:var(--ink)}
+    h1{font-size:clamp(58px,9vw,112px);line-height:.91;letter-spacing:-.085em;margin:26px 0 25px;font-weight:900}
+    h1 .outline{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+    .hero-copy{max-width:550px;font-size:17px;color:#55544f;line-height:1.8}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .pill{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:0 20px;border:1px solid var(--ink);border-radius:30px;text-decoration:none;font-size:12px;font-weight:800;transition:.2s}
+    .pill.primary{background:var(--ink);color:white}.pill:hover{transform:translateY(-3px)}
+    .portrait{min-height:440px;position:relative;background:#d9d7ce;overflow:hidden;border-radius:48% 48% 8px 8px;display:flex;align-items:center;justify-content:center}
+    .portrait:before,.portrait:after{content:"";position:absolute;border:1px solid rgba(23,23,23,.2);border-radius:50%;width:330px;height:330px}
+    .portrait:after{width:245px;height:245px}
+    .portrait-mark{position:relative;z-index:1;font-size:clamp(90px,15vw,170px);font-weight:900;letter-spacing:-.12em;color:#242521}
+    .portrait-note{position:absolute;bottom:20px;left:20px;z-index:2;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .location-line{display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+    .section{padding:100px 0 20px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}
+    .number{font-size:11px;font-weight:800;letter-spacing:.15em;color:var(--muted)}
+    h2{font-size:clamp(38px,6vw,68px);letter-spacing:-.075em;line-height:.98;margin:10px 0 0}
+    .section-intro{max-width:340px;color:var(--muted);font-size:13px;line-height:1.8}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+    .filter{border:1px solid var(--line);background:transparent;padding:9px 16px;border-radius:25px;font-size:11px;font-weight:800;cursor:pointer}
+    .filter[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+    .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .work-card{background:var(--paper);border:1px solid var(--line);padding:26px;min-height:315px;display:flex;flex-direction:column;transition:.2s}
+    .work-card:hover{transform:translateY(-4px);border-color:#88867e}
+    .work-art{min-height:135px;display:flex;align-items:center;justify-content:center;margin:-26px -26px 22px;background:#e6e4dc;overflow:hidden}
+    .work-art.dark{background:#22231f;color:var(--accent)}.work-art.green{background:#d8e9c2}.work-art.blue{background:#d9e1e7}
+    .art-word{font-size:clamp(30px,5vw,58px);font-weight:900;letter-spacing:-.08em}
+    .work-meta{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+    .work-card h3{font-size:25px;letter-spacing:-.06em;margin:8px 0}
+    .work-card p{font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 20px;max-width:500px}
+    .work-link{margin-top:auto;text-decoration:none;font-size:12px;font-weight:900;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:15px}
+    .work-link:hover{color:#638c2d}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;padding:35px 0 15px;border-top:1px solid var(--line)}
+    .about-copy{font-size:16px;line-height:1.9;color:#55544f;max-width:600px}
+    .about-copy strong{color:var(--ink)}
+    .facts{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+    .fact{padding:18px 0;border-bottom:1px solid var(--line)}
+    .fact small{display:block;font-size:10px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;font-weight:800}
+    .fact strong{display:block;margin-top:7px;font-size:15px}
+    .skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;border-top:1px solid var(--line);padding-top:30px}
+    .skills-wrap h3{font-size:22px;letter-spacing:-.05em;margin:0 0 18px}
+    .skill-list{display:flex;flex-wrap:wrap;gap:9px}
+    .skill{padding:10px 14px;border:1px solid var(--line);border-radius:25px;font-size:12px;font-weight:700;background:var(--paper)}
+    .approach{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .approach article{padding:25px 22px 28px 0}.approach article+article{padding-left:22px;border-left:1px solid var(--line)}
+    .approach .step{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.13em}
+    .approach h3{font-size:22px;letter-spacing:-.05em;margin:18px 0 8px}.approach p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}
+    .contact{margin:100px 0 55px;background:var(--dark);color:#f6f5ef;padding:55px;position:relative;overflow:hidden}
+    .contact:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #53544d;border-radius:50%;right:-80px;top:-120px;box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.02)}
+    .contact h2{max-width:680px;font-size:clamp(42px,7vw,78px);position:relative;z-index:1}
+    .contact p{color:#c1c1b8;max-width:470px;font-size:14px;line-height:1.8;position:relative;z-index:1}
+    .contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px;position:relative;z-index:1}
+    .contact .pill{border-color:#77786e;color:white}.contact .pill.primary{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+    footer{max-width:var(--max);margin:auto;padding:0 28px 28px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+    [hidden]{display:none!important}
+    @media(max-width:760px){.nav{padding:0 20px}.navlinks{gap:14px}.navlinks a{font-size:10px}.hero{grid-template-columns:1fr;gap:30px;padding:65px 0}.portrait{min-height:320px;max-width:440px;width:100%;margin:auto}.hero h1{font-size:clamp(60px,15vw,95px)}main{padding:0 20px}.section{padding-top:75px}.section-head{align-items:flex-start;flex-direction:column}.about-grid,.skills-wrap{grid-template-columns:1fr;gap:25px}.contact{padding:35px 25px}.work-grid{gap:12px}.work-card{padding:19px}.work-art{margin:-19px -19px 18px}}
+    @media(max-width:520px){.navlinks a:not(.contact-link){display:none}.work-grid{grid-template-columns:1fr}.location-line{font-size:8px}.approach{grid-template-columns:1fr}.approach article,.approach article+article{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}.contact{margin-top:75px}.facts{gap:0 15px}footer{padding:0 20px 22px;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top">VISHAL BOHARA<span>.</span></a>
+      <div class="navlinks">
+        <a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a class="contact-link" href="#contact">Contact ↗</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div>
+        <div class="eyebrow">Software · AI · Web development</div>
+        <h1>Curious<br>by nature.<br><span class="outline">Builder</span><br>by practice.</h1>
+        <p class="hero-copy">I'm Vishal Bohara, an undergraduate student at Gachon University. I enjoy turning ideas into useful digital experiences and learning how software works beneath the surface.</p>
+        <div class="hero-actions"><a class="pill primary" href="#work">Explore my work ↘</a><a class="pill" href="#contact">Get in touch ↗</a></div>
+      </div>
+      <div class="portrait" role="img" aria-label="A typographic portrait representing Vishal Bohara">
+        <div class="portrait-mark">VB.</div><div class="portrait-note">Nepal → South Korea · Gachon University</div>
+      </div>
+    </section>
+    <div class="location-line"><span>Based in South Korea</span><span>From Nepal</span><span>Always learning · Always building</span></div>
+
+    <section class="section" id="work">
+      <div class="section-head"><div><div class="number">01 / SELECTED PROJECTS</div><h2>Things I've<br>been building.</h2></div><p class="section-intro">A selection of coursework and personal experiments. Each project is a chance to solve a problem, test an idea and improve the details.</p></div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All work</button>
+        <button class="filter" type="button" data-filter="web" aria-pressed="false">Web projects</button>
+        <button class="filter" type="button" data-filter="react" aria-pressed="false">React</button>
+        <button class="filter" type="button" data-filter="team" aria-pressed="false">Team project</button>
+      </div>
+      <div class="work-grid" id="projectGrid">
+        <article class="work-card" data-category="team">
+          <div class="work-art dark"><div class="art-word">GAZE<span style="color:#f6f5ef">.</span></div></div>
+          <div class="work-meta">01 / Team project · Messaging</div><h3>Gaze</h3>
+          <p>A team-built chatting and messaging app focused on helping people connect through a straightforward interface.</p>
+          <a class="work-link" href="../Team%20Project/index.html">Explore project <span>↗</span></a>
+        </article>
+        <article class="work-card" data-category="web">
+          <div class="work-art green"><div class="art-word">BOOK<br>SEARCH.</div></div>
+          <div class="work-meta">02 / JavaScript · Open Library API</div><h3>Book Search</h3>
+          <p>Search for books and explore publication details using an external API, with practical loading and error handling.</p>
+          <a class="work-link" href="https://vishal01-max.github.io/webpro-book-search/" target="_blank" rel="noopener noreferrer">Open live project <span>↗</span></a>
+        </article>
+        <article class="work-card" data-category="react">
+          <div class="work-art blue"><div class="art-word">REACT<br>LABS.</div></div>
+          <div class="work-meta">03 / React · State & components</div><h3>React Practice</h3>
+          <p>Small interactive exercises exploring reusable components, state updates, events and React fundamentals.</p>
+          <a class="work-link" href="../week11_2/ReactState-Lab.html">Explore React lab <span>↗</span></a>
+        </article>
+        <article class="work-card" data-category="react">
+          <div class="work-art"><div class="art-word">EFFECTS<br>& APIS.</div></div>
+          <div class="work-meta">04 / React · useEffect</div><h3>React Effects Lab</h3>
+          <p>Interactive work with API requests, user lookup, a weather dashboard, title updates and a working stopwatch.</p>
+          <a class="work-link" href="../week12_2/task2.html">Explore exercises <span>↗</span></a>
+        </article>
+        <article class="work-card" data-category="web">
+          <div class="work-art dark"><div class="art-word">A11Y<span style="color:#f6f5ef">.</span></div></div>
+          <div class="work-meta">05 / Web standards · Accessibility</div><h3>Accessible Web Pages</h3>
+          <p>Improving web experiences with semantic HTML, keyboard focus, readable contrast and meaningful image descriptions.</p>
+          <a class="work-link" href="../week9/accessibility.html">View accessibility work <span>↗</span></a>
+        </article>
+        <article class="work-card" data-category="web">
+          <div class="work-art green"><div class="art-word">WEB<br>STUDIES.</div></div>
+          <div class="work-meta">06 / Coursework · HTML, CSS & JS</div><h3>Web Programming Collection</h3>
+          <p>A growing collection of weekly assignments, practical experiments and front-end development exercises.</p>
+          <a class="work-link" href="../index.html">Browse coursework <span>↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-head"><div><div class="number">02 / A LITTLE ABOUT ME</div><h2>Learning with<br>intention.</h2></div><p class="section-intro">I care about understanding the reason behind a solution—not only getting it to work.</p></div>
+      <div class="about-grid">
+        <p class="about-copy">I'm <strong>Vishal Bohara</strong>, an undergraduate student at <strong>Gachon University</strong>. My interests are growing around software development, artificial intelligence and problem-solving. Through coursework and hands-on projects, I'm building my foundation one concept at a time. I value curiosity, consistency and work that is clear, useful and thoughtfully made.</p>
+        <div class="facts">
+          <div class="fact"><small>Currently</small><strong>Undergraduate student</strong></div>
+          <div class="fact"><small>University</small><strong>Gachon University</strong></div>
+          <div class="fact"><small>Based in</small><strong>South Korea</strong></div>
+          <div class="fact"><small>Interests</small><strong>Software · AI · Technology</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-head"><div><div class="number">03 / TOOLS & TECHNOLOGIES</div><h2>My toolkit.</h2></div><p class="section-intro">Tools and concepts I've been working with through practical exercises and projects.</p></div>
+      <div class="skills-wrap">
+        <div><h3>Web development</h3><div class="skill-list"><span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">JavaScript</span><span class="skill">React</span><span class="skill">Web APIs</span><span class="skill">Responsive design</span></div></div>
+        <div><h3>Workflow & foundations</h3><div class="skill-list"><span class="skill">Git & GitHub</span><span class="skill">VS Code</span><span class="skill">Accessibility</span><span class="skill">Problem-solving</span><span class="skill">Python · Learning</span></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><div class="number">04 / HOW I APPROACH IT</div><h2>Make it work.<br>Make it clear.</h2></div></div>
+      <div class="approach">
+        <article><div class="step">01 / UNDERSTAND</div><h3>Start with the why.</h3><p>Understand the problem first, then break it into smaller pieces that can be solved.</p></article>
+        <article><div class="step">02 / BUILD</div><h3>Learn by doing.</h3><p>Try an approach, write the code and make the experience useful for the person using it.</p></article>
+        <article><div class="step">03 / IMPROVE</div><h3>Look closer.</h3><p>Test the details, fix what doesn't work and keep learning from each iteration.</p></article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="number" style="color:#c1c1b8">05 / GET IN TOUCH</div>
+      <h2>Have an idea?<br>Let's connect.</h2>
+      <p>I'm always interested in learning, exchanging ideas and connecting with people who enjoy building thoughtful things.</p>
+      <div class="contact-actions"><a class="pill primary" href="https://github.com/vishal01-max" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a><a class="pill" href="mailto:">Contact me</a></div>
+    </section>
+  </main>
+  <footer><span>© 2026 Vishal Bohara</span><span>Designed & built with HTML, CSS and JavaScript</span><a href="#top">Back to top ↑</a></footer>
+  <script>
+    (() => {
+      const buttons = document.querySelectorAll(".filter");
+      const cards = document.querySelectorAll(".work-card");
+      buttons.forEach(button => button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        cards.forEach(card => { card.hidden = filter !== "all" && card.dataset.category !== filter; });
+      }));
+    })();
+  </script>
+</body>
+</html>
