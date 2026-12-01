@@ -1,292 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Vishal Bohara — Gachon University undergraduate exploring software engineering, AI and practical digital products.">
-  <meta name="theme-color" content="#08090c">
-  <title>Vishal Bohara — Software & AI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#08090c;--surface:#111318;--ink:#f1f2f5;--muted:#a0a5b0;--line:#292d36;--blue:#7895ff;--blue-soft:#18213d;--max:1160px}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:90px}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:none}
-    a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-    .skip{position:absolute;left:18px;top:-60px;z-index:30;background:var(--ink);color:#fff;padding:10px 14px;border-radius:4px}
-    .skip:focus{top:12px}
-    .site-header{position:sticky;top:0;z-index:20;background:rgba(8,9,12,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(55,60,72,.8)}
-    .nav{max-width:var(--max);margin:auto;min-height:76px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .logo{font-family:"Space Grotesk",sans-serif;font-size:17px;font-weight:700;letter-spacing:-.06em;white-space:nowrap}
-    .logo span{color:var(--blue)}
-    .nav-links{display:flex;align-items:center;gap:clamp(14px,2.5vw,30px)}
-    .nav-links a{font-size:12px;font-weight:600;color:#b0b5c0;transition:color .2s}
-    .nav-links a:hover,.nav-links a[aria-current=location]{color:var(--blue)}
-    .nav-links .nav-contact{padding:10px 16px;border:1px solid var(--ink);border-radius:3px;color:var(--ink)}
-    .nav-links .nav-contact:hover{background:var(--ink);color:#fff}
-    main{max-width:var(--max);padding:0 28px;margin:auto}
-    .hero{min-height:650px;padding:90px 0 78px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:70px}
-    .eyebrow{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
-    .eyebrow:before{content:"";width:24px;height:1px;background:var(--blue)}
-    h1,h2,h3,p{margin-top:0}
-    h1,h2,h3,.logo{font-family:"Space Grotesk",sans-serif}
-    h1{font-size:clamp(58px,8.3vw,100px);line-height:.98;letter-spacing:-.085em;font-weight:600;margin:25px 0}
-    h1 .blue{color:var(--blue)}
-    .hero-copy{max-width:590px;color:#b4bac5;font-size:16px;line-height:1.9}
-    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-    .button{display:inline-flex;align-items:center;gap:16px;padding:13px 18px;border:1px solid var(--ink);font-size:12px;font-weight:700;transition:transform .2s,background .2s,color .2s}
-    .button:hover{transform:translateY(-3px)}
-    .button.primary{background:var(--ink);color:#fff}
-    .button.primary:hover{background:var(--blue);border-color:var(--blue)}
-    .button.secondary:hover{background:#1b1e27}
-    .hero-visual{position:relative;max-width:390px;width:100%;justify-self:end}
-    .portrait-frame{position:relative;aspect-ratio:1/1;background:#080d18;overflow:hidden}
-    .portrait-frame img{width:100%;height:100%;display:block;object-fit:contain;background:#080d18;transition:transform .7s}
-    .portrait-frame:hover img{transform:scale(1.025)}
-    .portrait-frame:after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.55);pointer-events:none}
-    .portrait-index{position:absolute;left:-20px;bottom:28px;background:var(--blue);color:#fff;padding:13px 16px;font:600 11px "Space Grotesk",sans-serif;letter-spacing:.08em}
-    .visual-caption{display:flex;justify-content:space-between;gap:12px;margin-top:14px;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-    .location-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;display:flex;justify-content:space-between;gap:16px;.location-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;display:flex;justify-content:space-between;gap:16px;color:#a0a6b2;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-    .section{padding:105px 0 15px}
-    .section-top{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:38px}
-    .section-number{font-size:10px;letter-spacing:.16em;color:var(--blue);font-weight:700}
-    h2{font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.075em;font-weight:600;margin:12px 0 0}
-    .section-lead{max-width:370px;margin:0;color:var(--muted);font-size:13px;line-height:1.9}
-    .about-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:80px;border-top:1px solid var(--line);padding-top:32px}
-    .about-text{max-width:650px;font-size:16px;line-height:2;color:#b4bac5}
-    .about-text strong{color:var(--ink);font-weight:600}
-    .about-aside{border-left:1px solid var(--line);padding-left:28px;display:flex;flex-direction:column;justify-content:space-between}
-    .aside-quote{font:500 clamp(22px,3vw,32px)/1.3 "Space Grotesk",sans-serif;letter-spacing:-.055em}
-    .aside-note{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-    .experience-row{display:grid;grid-template-columns:190px 1fr;gap:40px;border-top:1px solid var(--line);padding:30px 0}
-    .experience-date{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-    .experience-content h3{font-size:25px;letter-spacing:-.055em;margin:0 0 6px}
-    .experience-place{font-size:12px;color:var(--blue);font-weight:600;margin-bottom:14px}
-    .experience-content p{max-width:680px;color:#aeb4bf;font-size:14px;line-height:1.9;margin:0}
-    .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .project{background:var(--surface);border:1px solid var(--line);min-width:0;transition:transform .25s,border-color .25s}
-    .project:hover{transform:translateY(-5px);border-color:#596174}
-    .project-visual{height:220px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#1b1f29}
-    .project-visual.gaze{background:#171a20;color:#fff}
-    .project-visual.books{background:#1a2340;color:#b8c8ff}
-    .project-visual.code{background:#17251f;color:#a9d9bd}
-    .project-visual.future{background:#20232b;color:#e0e3ea}
-    .visual-label{font:700 clamp(38px,6vw,66px)/.95 "Space Grotesk",sans-serif;letter-spacing:-.09em}
-    .visual-sub{position:absolute;bottom:17px;right:20px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;opacity:.65}
-    .project-body{padding:24px}
-    .project-kicker{font-size:10px;color:var(--blue);font-weight:700;letter-spacing:.13em;text-transform:uppercase}
-    .project-body h3{font-size:27px;letter-spacing:-.06em;margin:8px 0}
-    .project-body p{font-size:13px;color:#b0b6c1;line-height:1.85;min-height:70px;margin:0 0 18px}
-    .tech-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
-    .tech-list span{font-size:10px;color:#c0c5cf;border:1px solid var(--line);padding:5px 8px}
-    .project-links{display:flex;gap:20px;border-top:1px solid var(--line);padding-top:15px}
-    .project-links a{font-size:11px;font-weight:700}
-    .project-links a:hover{color:var(--blue)}
-    .project-links .unavailable{color:#858b98;font-size:11px}
-    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-    .skill-group{padding:23px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:165px}
-    .skill-group h3{font-size:16px;letter-spacing:-.035em;margin:0 0 15px}
-    .skill-group p{font-size:12px;color:#aeb4bf;line-height:2;margin:0}
-    .education{border-top:1px solid var(--line);padding:28px 0;display:grid;grid-template-columns:190px 1fr;gap:40px}
-    .education-label{font-size:10px;color:var(--blue);letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-    .education h3{font-size:27px;letter-spacing:-.06em;margin:0 0 4px}
-    .education p{font-size:13px;color:var(--muted);margin:0}
-    .contact-panel{margin:110px 0 55px;background:#030407;color:#f7f8fb;padding:clamp(32px,6vw,68px);position:relative;overflow:hidden}
-    .contact-panel:after{content:"";position:absolute;width:380px;height:380px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-130px;top:-200px;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.02)}
-    .contact-panel .section-number{color:#9eb2ff}
-    .contact-panel h2{font-size:clamp(43px,7vw,78px);max-width:720px;position:relative;z-index:1}
-    .contact-panel p{max-width:480px;color:#c0c4cc;font-size:14px;line-height:1.9;margin:20px 0 26px;position:relative;z-index:1}
-    .contact-panel .button{position:relative;z-index:1;border-color:#fff}
-    .contact-panel .button.primary{background:var(--blue);border-color:var(--blue)}
-    footer{max-width:var(--max);margin:auto;padding:0 28px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;color:#9298a4;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
-    .footer-name{font:700 14px "Space Grotesk",sans-serif;color:var(--ink);letter-spacing:-.04em}
-    .back-top{font-weight:700;color:var(--ink)}
-    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
-    .reveal.visible{opacity:1;transform:none}
-    @media(max-width:850px){
-      .nav{padding:0 20px}.nav-links{gap:13px}.nav-links a{font-size:11px}
-      main{padding:0 20px}.hero{gap:35px;min-height:590px;padding:70px 0}
-      .about-layout{gap:35px}.skills-grid{grid-template-columns:1fr 1fr}
-      .section{padding-top:82px}
-    }
-    @media(max-width:620px){
-      .nav{min-height:68px;align-items:flex-start;padding-top:14px;padding-bottom:12px;flex-direction:column;gap:10px}
-      .nav-links{width:100%;overflow-x:auto;padding-bottom:2px;gap:20px}
-      .nav-links a{white-space:nowrap;font-size:10px}
-      .nav-links .nav-contact{padding:5px 10px}
-      .hero{grid-template-columns:1fr;padding:58px 0 48px;gap:38px}
-      h1{font-size:clamp(58px,15vw,88px)}
-      .hero-visual{justify-self:center;max-width:330px;width:82%}
-      .location-strip{font-size:8px;letter-spacing:.07em;flex-wrap:wrap}
-      .section-top{display:block}.section-lead{margin-top:18px}
-      .about-layout{grid-template-columns:1fr;gap:25px}
-      .about-aside{border-left:0;border-top:1px solid var(--line);padding:22px 0 0;gap:18px}
-      .experience-row,.education{grid-template-columns:1fr;gap:12px}
-      .project-grid{grid-template-columns:1fr}
-      .project-visual{height:190px}
-      .project-body p{min-height:0}
-      .skills-grid{grid-template-columns:1fr 1fr}
-      .skill-group{padding:18px 14px;min-height:150px}
-      .contact-panel{margin-top:80px}
-      footer{padding:0 20px 24px;flex-wrap:wrap}
-    }
-    @media(max-width:390px){.skills-grid{grid-template-columns:1fr}.location-strip span:last-child{display:none}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vishal Bohara — undergraduate at Gachon University, building software and web projects.">
+<meta name="theme-color" content="#0b1020">
+<title>Vishal Bohara | Portfolio</title>
+<script>
+try { const saved=localStorage.getItem('vishal-theme'); document.documentElement.dataset.theme=saved||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'); } catch(e) {}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--text:#edf2ff;--muted:#a7b2ce;--line:#2a3756;--accent:#8fa8ff;--mint:#5ce1c6;--on-accent:#0b1020;--error:#ff8d8d}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f8fc;--panel:#fff;--text:#14192b;--muted:#59647e;--line:#d5dced;--accent:#344fd0;--mint:#344fd0;--on-accent:#fff;--error:#b00020}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}.wrap{width:min(960px,calc(100% - 40px));margin:auto}a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.skip{position:absolute;left:-999px;top:8px;background:var(--panel);color:var(--text);padding:10px 16px;border-radius:8px;z-index:10}.skip:focus{left:8px}.site-header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}.brand{font-weight:800;text-decoration:none;color:var(--text);white-space:nowrap}nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}nav a{display:inline-block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--text);font-size:.94rem}nav a:hover{background:var(--panel)}.toggle,.chip-btn{min-height:42px;padding:0 15px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer}.hero{display:flex;align-items:center;gap:32px;padding:56px 0 40px}.photo{width:160px;height:160px;border-radius:50%;object-fit:cover;border:3px solid var(--mint);background:var(--panel);flex:none}h1{margin:0;font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;letter-spacing:-.04em}.hero p{margin:8px 0 0;color:var(--muted)}.hero-links{font-size:.94rem}.react-badge{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.rb-label{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--mint);border-radius:999px;background:var(--panel);font-weight:600}.rb-label svg{width:22px;height:22px;color:var(--mint)}section{padding:38px 0;border-top:1px solid var(--line)}h2{margin:0 0 16px;font-size:1.5rem}.about p{max-width:70ch;margin:0 0 12px;color:var(--muted)}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.chip-btn{border-radius:999px}.chip-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:650}.skills{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}.skills li{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 16px}.controls{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px}.field{display:flex;flex-direction:column;gap:4px;flex:1 1 200px}.field label{font-size:.9rem;color:var(--muted)}input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:inherit}textarea{min-height:120px;resize:vertical}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card{display:block;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s}.card:hover{border-color:var(--accent);transform:translateY(-2px)}.card h3{margin:0 0 6px;font-size:1.1rem}.card p{margin:0;color:var(--muted)}.meta{margin-top:10px!important;font-size:.85rem}.status{color:var(--muted);margin:12px 0 0}.status.error,.err{color:var(--error)}.site-footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.show-react [data-react]{outline:2px dashed var(--mint);outline-offset:6px;margin-top:20px;position:relative}.show-react [data-react]::before{content:"<" attr(data-react) " />";position:absolute;top:-34px;left:0;padding:2px 10px;border-radius:6px;background:var(--mint);color:var(--on-accent);font:600 .8rem ui-monospace,monospace;z-index:2}.show-react #react-theme{margin-top:0}.show-react #react-theme::before{top:auto;bottom:-34px}@media(max-width:700px){.hero{align-items:flex-start;gap:22px}.bar{justify-content:center}.bar nav{order:3;width:100%}nav ul{justify-content:center}.bar nav a{padding:8px 9px;font-size:.88rem}}@media(max-width:520px){.hero{flex-direction:column;align-items:flex-start;padding-top:36px}.photo{width:124px;height:124px}.wrap{width:min(100% - 32px,960px)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="logo" href="#home">Vishal Bohara<span>.</span></a>
-      <div class="nav-links">
-        <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a class="nav-contact" href="https://github.com/vishal01-max" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section class="hero" id="home">
-      <div class="hero-content reveal">
-        <div class="eyebrow">GitHub portfolio · Software & Web Development</div>
-        <h1>Building ideas<br>into meaningful<br><span class="blue">digital experiences.</span></h1>
-        <p class="hero-copy">I'm Vishal Bohara, an undergraduate at Gachon University documenting my software and web development work on GitHub. This portfolio highlights the projects, experiments and technologies visible in my repositories.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#projects">Explore my projects <span aria-hidden="true">↘</span></a>
-          <a class="button secondary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="hero-visual reveal">
-        <div class="portrait-frame">
-          <img src="assets/vishal-profile.jpg" alt="Illustrated portrait of a student seen from behind, wearing a backpack" width="360" height="360" fetchpriority="high">
-        </div>
-        <div class="portrait-index">VB / 2026</div>
-        <div class="visual-caption"><span>Curiosity in progress</span><span>South Korea</span></div>
-      </div>
-    </section>
-
-    <div class="location-strip"><span>Based in South Korea</span><span>Gachon University</span><span>Software · AI · Problem solving</span></div>
-
-    <section class="section reveal" id="about">
-      <div class="section-top">
-        <div><div class="section-number">01 — ABOUT</div><h2>Curiosity, put<br>into practice.</h2></div>
-        <p class="section-lead">A little about what I study, what I value, and the kind of problems I want to learn to solve.</p>
-      </div>
-      <div class="about-layout">
-        <p class="about-text">I'm an undergraduate at <strong>Gachon University</strong>, developing my foundation in computing through classes, independent practice and hands-on projects. I'm especially interested in the connection between software engineering, artificial intelligence and mathematics. I enjoy taking a problem that first feels complicated, separating it into smaller parts, and working towards a solution I can explain—not just code that happens to run. My goal is to keep building that habit: learn the fundamentals, make useful things, and improve them with every attempt.</p>
-        <aside class="about-aside">
-          <div class="aside-quote">“Understand the problem. Make the solution useful.”</div>
-          <div class="aside-note">A principle I bring to learning and building.</div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section reveal" id="projects">
-      <div class="section-top">
-        <div><div class="section-number">02 — GITHUB PROJECTS</div><h2>Work in<br>progress.</h2></div>
-        <p class="section-lead">A selection of projects and practical development work. Explore the live experiences directly.</p>
-      </div>
-      <div class="project-grid">
-        <article class="project">
-          <div class="project-visual future"><div class="visual-label">REACT<br>EFFECTS</div><div class="visual-sub">Hooks / APIs / Timers</div></div>
-          <div class="project-body">
-            <div class="project-kicker">04 / React development</div><h3>React Effects Lab</h3>
-            <p>Interactive exercises covering GitHub user lookup, weather data, user profiles, document title updates and a stopwatch.</p>
-            <div class="tech-list"><span>React</span><span>useEffect</span><span>Fetch API</span><span>JavaScript</span></div>
-            <div class="project-links"><a href="../week12_2/task2.html">Live exercises ↗</a></div>
-          </div>
-        </article>
-        <article class="project">
-          <div class="project-visual books"><div class="visual-label">REACT<br>FORMS</div><div class="visual-sub">Inputs / Validation</div></div>
-          <div class="project-body">
-            <div class="project-kicker">05 / React development</div><h3>React Forms</h3>
-            <p>A collection of form exercises focused on controlled inputs, form fields and validation.</p>
-            <div class="tech-list"><span>React</span><span>JavaScript</span><span>Forms</span><span>CSS</span></div>
-            <div class="project-links"><a href="../week13_1/index.html">Live exercises ↗</a></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section reveal" id="skills">
-      <div class="section-top">
-        <div><div class="section-number">03 — SKILLS</div><h2>Tools I work<br>with and learn.</h2></div>
-        <p class="section-lead">A practical snapshot of technologies and foundations I've used in coursework and projects. This list will grow with experience.</p>
-      </div>
-      <div class="skills-grid">
-        <div class="skill-group"><h3>Core web</h3><p>HTML5<br>CSS3<br>Responsive layouts</p></div>
-        <div class="skill-group"><h3>Programming</h3><p>JavaScript<br>DOM manipulation<br>Asynchronous JavaScript</p></div>
-        <div class="skill-group"><h3>Frontend</h3><p>React<br>Components & props<br>State & effects</p></div>
-        <div class="skill-group"><h3>APIs & data</h3><p>Fetch API<br>JSON<br>External API integration</p></div>
-        <div class="skill-group"><h3>Development tools</h3><p>Git<br>GitHub<br>Visual Studio Code</p></div>
-        <div class="skill-group"><h3>Web quality</h3><p>Accessibility<br>Form validation<br>Performance optimization</p></div>
-      </div>    </section>
-
-    <section class="section reveal" id="education">
-      <div class="section-top">
-        <div><div class="section-number">04 — EDUCATION</div><h2>Where I'm<br>learning.</h2></div>
-        <p class="section-lead">Building a strong academic foundation while putting concepts into practice through projects.</p>
-      </div>
-      <div class="education">
-        <div class="education-label">Current · South Korea</div>
-        <div><h3>Gachon University</h3><p>Undergraduate Student · South Korea</p></div>
-      </div>
-    </section>
-
-    <section class="contact-panel reveal" id="contact">
-      <div class="section-number">05 — CONTACT</div>
-      <h2>Have something<br>interesting in mind?</h2>
-      <p>I'd be glad to connect with people working on thoughtful projects, share ideas, and learn from new perspectives.</p>
-      <div class="hero-actions"><a class="button primary" href="https://github.com/vishal01-max" target="_blank" rel="noopener noreferrer">Visit my GitHub profile <span aria-hidden="true">↗</span></a></div>
-    </section>
-  </main>
-
-  <footer>
-    <a class="footer-name" href="#home">Vishal Bohara.</a>
-    <span>Software & Web Development · In progress</span>
-    <span>© <span id="year">2026</span> Vishal Bohara</span>
-    <a class="back-top" href="https://github.com/vishal01-max" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a><a class="back-top" href="#home">Back to top ↑</a>
-  </footer>
-
-  <script>
-    (() => {
-      const year = document.getElementById("year");
-      if (year) year.textContent = new Date().getFullYear();
-
-      const sections = document.querySelectorAll("main section[id]");
-      const navLinks = document.querySelectorAll(".nav-links a[href^='#']");
-      if ("IntersectionObserver" in window) {
-        const revealObserver = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-        document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
-
-        const sectionObserver = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              navLinks.forEach(link => {
-                if (link.getAttribute("href") === "#" + entry.target.id) {
-                  link.setAttribute("aria-current", "location");
-                } else {
-                  link.removeAttribute("aria-current");
-                }
-              });
-            }
-          });
-        }, { rootMargin: "-35% 0px -55% 0px" });
-        sections.forEach(section => sectionObserver.observe(section));
-      } else {
-        document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
-      }
-    })();
-  </script>
-</body>
-</html>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="#top">Vishal Bohara</a>
+<nav aria-label="Primary"><ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#repos">GitHub</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<div id="react-theme"><button class="toggle" type="button" disabled>Theme toggle</button></div>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero" id="top" style="border-top:0">
+<img class="photo" src="assets/vishal-profile.jpg" alt="Illustrated portrait of a student seen from behind wearing a backpack" width="160" height="160">
+<div><h1>Vishal Bohara</h1><p>Undergraduate student at Gachon University</p><p>Interested in software development, AI and mathematics.</p><p class="hero-links"><a href="https://github.com/vishal01-max" target="_blank" rel="noopener noreferrer">GitHub profile</a> · <a href="../">Web Programming coursework</a></p><div id="react-badge"></div></div>
+</section>
+<section class="about" id="about" aria-labelledby="about-h"><h2 id="about-h">About me</h2>
+<p>I am an undergraduate student at Gachon University, building my foundation in computing through coursework and hands-on projects. I enjoy turning concepts into working applications and learning how the pieces fit together.</p>
+<p>My current work includes web development with HTML, CSS, JavaScript and React, API-based applications, interactive forms and accessibility improvements. I use Git and GitHub to document my progress and keep improving through practice.</p></section>
+<section id="skills" aria-labelledby="skills-h"><h2 id="skills-h">Skills</h2><div id="react-skills"><ul class="skills"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Fetch and web APIs</li><li>Git and GitHub</li><li>Accessibility</li><li>Web performance</li></ul></div></section>
+<section id="projects" aria-labelledby="projects-h"><h2 id="projects-h">Course projects</h2><div id="react-projects"><div class="cards">
+<a class="card" href="../week12_2/task2.html"><h3>React Effects Lab</h3><p>Interactive exercises with API requests, user lookup, weather data and a stopwatch.</p><p class="meta">React · useEffect · Fetch API</p></a>
+<a class="card" href="../week13_1/index.html"><h3>React Forms & Hooks</h3><p>Practical React exercises covering forms, controlled inputs and component behavior.</p><p class="meta">React · JavaScript · CSS</p></a>
+<a class="card" href="../"><h3>Web Programming Portfolio</h3><p>A collection of weekly web programming assignments and working exercise pages.</p><p class="meta">HTML · CSS · JavaScript · GitHub Pages</p></a>
+</div></div></section>
+<section id="repos" aria-labelledby="repos-h"><h2 id="repos-h">Latest on GitHub</h2><div id="react-repos"><p class="status"><a href="https://github.com/vishal01-max?tab=repositories" target="_blank" rel="noopener noreferrer">Browse my repositories on GitHub</a></p></div></section>
+<section id="contact" aria-labelledby="contact-h"><h2 id="contact-h">Contact</h2><div id="react-contact"><p class="status">For project discussions or collaboration, connect with me through my <a href="https://github.com/vishal01-max" target="_blank" rel="noopener noreferrer">GitHub profile</a>.</p></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">Built with HTML, CSS, JavaScript and React · Version controlled with Git · © <span id="year">2026</span> Vishal Bohara</div></footer>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
+ if(!window.React||!window.ReactDOM||!window.htm)return;
+ const {useState,useEffect,useMemo}=React,html=htm.bind(React.createElement);
+ const mount=(id,component)=>{const el=document.getElementById(id);if(el){el.dataset.react=component.name;ReactDOM.createRoot(el).render(React.createElement(component));}};
+ function ReactBadge(){const[on,setOn]=useState(false);useEffect(()=>{document.body.classList.toggle('show-react',on)},[on]);return html`<div class="react-badge"><span class="rb-label"><svg viewBox="-12 -12 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true"><circle r="2" fill="currentColor" stroke="none"/><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></svg>Built with React ${React.version}</span><button class="chip-btn" type="button" aria-pressed=${on} onClick=${()=>setOn(!on)}>${on?'Hide':'Show'} React components</button></div>`;}
+ function ThemeToggle(){const[theme,setTheme]=useState(document.documentElement.dataset.theme||'dark');useEffect(()=>{document.documentElement.dataset.theme=theme;try{localStorage.setItem('vishal-theme',theme)}catch(e){}},[theme]);const light=theme==='light';return html`<button class="toggle" type="button" aria-pressed=${light} onClick=${()=>setTheme(light?'dark':'light')}>${light?'Switch to dark mode':'Switch to light mode'}</button>`;}
+ const SKILLS=[{name:'HTML5',group:'Frontend'},{name:'CSS3',group:'Frontend'},{name:'JavaScript',group:'Frontend'},{name:'React',group:'Frontend'},{name:'Fetch API',group:'Frontend'},{name:'Git and GitHub',group:'Tools'},{name:'Visual Studio Code',group:'Tools'},{name:'Accessibility',group:'Quality'},{name:'Form validation',group:'Quality'}];
+ function Skills(){const groups=['All',...new Set(SKILLS.map(s=>s.group))],[active,setActive]=useState('All');const shown=SKILLS.filter(s=>active==='All'||s.group===active);return html`<div><div class="filters" role="group" aria-label="Filter skills by category">${groups.map(g=>html`<button key=${g} type="button" class="chip-btn" aria-pressed=${active===g} onClick=${()=>setActive(g)}>${g}</button>`)}</div><ul class="skills">${shown.map(s=>html`<li key=${s.name}>${s.name}</li>`)}</ul><p class="sr-only" aria-live="polite">Showing ${shown.length} skills</p></div>`;}
+ const PROJECTS=[{week:13,title:'React Forms & Hooks',tag:'React',url:'../week13_1/index.html',text:'Practical React exercises covering forms, controlled inputs and component behavior.'},{week:12,title:'React Effects Lab',tag:'API',url:'../week12_2/task2.html',text:'Interactive exercises with API requests, user lookup, weather data and a stopwatch.'},{week:1,title:'Web Programming Coursework',tag:'HTML & CSS',url:'../',text:'Weekly web programming assignments and working exercise pages.'}];
+ function Projects(){const[query,setQuery]=useState(''),[sort,setSort]=useState('newest');const shown=useMemo(()=>{const q=query.trim().toLowerCase();return PROJECTS.filter(p=>!q||(p.title+' '+p.text+' '+p.tag).toLowerCase().includes(q)).sort((a,b)=>sort==='newest'?b.week-a.week:sort==='oldest'?a.week-b.week:a.title.localeCompare(b.title));},[query,sort]);return html`<div><div class="controls"><div class="field"><label for="p-search">Search projects</label><input id="p-search" type="search" value=${query} onInput=${e=>setQuery(e.target.value)} placeholder="Try React or API"/></div><div class="field"><label for="p-sort">Sort by</label><select id="p-sort" value=${sort} onChange=${e=>setSort(e.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A to Z</option></select></div></div><div class="cards">${shown.map(p=>html`<a key=${p.week} class="card" href=${p.url}><h3>${p.title}</h3><p>${p.text}</p><p class="meta">${p.tag}</p></a>`)}</div><p class="status" aria-live="polite">${shown.length===0?'No projects match your search.':shown.length+' project'+(shown.length===1?'':'s')+' shown'}</p></div>`;}
+ function Repos(){const[state,setState]=useState({status:'loading',repos:[]});useEffect(()=>{const ctrl=new AbortController();fetch('https://api.github.com/users/vishal01-max/repos?sort=updated&per_page=6',{signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error('GitHub returned '+r.status);return r.json()}).then(repos=>setState({status:'ready',repos})).catch(e=>{if(e.name!=='AbortError')setState({status:'error',repos:[]})});return()=>ctrl.abort()},[]);if(state.status==='loading')return html`<p class="status" aria-live="polite">Loading repositories...</p>`;if(state.status==='error')return html`<p class="status error" role="alert">Could not load repositories right now. <a href="https://github.com/vishal01-max?tab=repositories">View them on GitHub</a>.</p>`;if(!state.repos.length)return html`<p class="status">No public repositories yet.</p>`;return html`<div class="cards">${state.repos.map(r=>html`<a key=${r.id} class="card" href=${r.html_url} target="_blank" rel="noopener noreferrer"><h3>${r.name}</h3><p>${r.description||'No description yet.'}</p><p class="meta">${r.language||'Mixed'} · Updated ${new Date(r.pushed_at).toLocaleDateString('en-GB')}</p></a>`)}</div>`;}
+ function Contact(){return html`<p class="status">For project discussions or collaboration, connect with me through my <a href="https://github.com/vishal01-max" target="_blank" rel="noopener noreferrer">GitHub profile</a>.</p>`;}
+ mount('react-badge',ReactBadge);mount('react-theme',ThemeToggle);mount('react-skills',Skills);mount('react-projects',Projects);mount('react-repos',Repos);mount('react-contact',Contact);
+});
+</script>
+</body></html>
