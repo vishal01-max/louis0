@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Bishal's Web Programming portfolio — weekly HTML, CSS and JavaScript assignments and projects.">
+  <meta name="description" content="Vishal Bohara's portfolio: software and web development projects, Gachon University coursework, React labs and practical experiments.">
   <meta name="theme-color" content="#102b4e">
-  <title>Web Programming Portfolio | Bishal</title>
+  <title>Vishal Bohara | Software & Web Development Portfolio</title>
   <style>
     :root {
       --navy: #102b4e;
@@ -445,6 +445,105 @@
       .about-panel { padding: 23px; }
       .footer-inner { align-items: flex-start; flex-direction: column; padding: 20px; }
     }
+  
+    /* Personal portfolio refresh */
+    :root {
+      --navy:#111827; --navy-2:#1f2937; --blue:#635bff; --blue-soft:#f0efff;
+      --ink:#171923; --muted:#626779; --line:#e8e8ef; --surface:#fff;
+      --background:#f8f8fb; --shadow:0 18px 55px rgba(24,25,45,.07); --radius:20px;
+    }
+    body { background:var(--background); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .site-header { background:rgba(255,255,255,.88); backdrop-filter:blur(18px); border-color:#ececf2; }
+    .nav-wrap,.hero-inner,.page-main,.footer-inner { max-width:1180px; }
+    .brand { color:#171923; font-size:16px; }
+    .brand-mark { background:var(--blue); border-radius:12px; }
+    .nav-links { gap:25px; }
+    .nav-links a { color:#55596a; font-size:13px; }
+    .nav-links a:hover { color:var(--blue); }
+    .nav-links .repo-link { background:#171923; border-radius:999px; padding:10px 17px; }
+    .hero { background:#11131d; }
+    .hero::before { width:650px;height:650px;right:-120px;top:-360px;border-color:rgba(255,255,255,.09); }
+    .hero::after { width:450px;height:450px;right:30px;top:-250px;border-color:rgba(255,255,255,.08); }
+    .hero-inner { padding:100px 28px 112px; }
+    .eyebrow { color:#bcb8ff; letter-spacing:2px; }
+    .eyebrow::before { background:#8d86ff; }
+    .hero h1 { max-width:800px; font-size:clamp(42px,6.6vw,76px); letter-spacing:-3.4px; line-height:1.04; }
+    .hero h1 em { color:#a9a3ff; font-style:normal; }
+    .hero-copy { max-width:650px; color:#c5c7d3; font-size:17px; line-height:1.85; }
+    .hero-actions { gap:13px; }
+    .button { border-radius:999px; padding:0 21px; min-height:48px; }
+    .button-light { color:#171923; }
+    .button-outline { border-color:rgba(255,255,255,.28); }
+    .page-main { padding-top:44px; }
+    .stats { margin-top:-82px; gap:14px; }
+    .stat { border-radius:17px; box-shadow:var(--shadow); padding:23px 25px; }
+    .stat strong { color:#171923; font-size:30px; }
+    .section-heading { margin:78px 0 24px; }
+    .section-kicker { color:var(--blue); letter-spacing:1.6px; }
+    .section-heading h2 { color:#171923; font-size:clamp(28px,3.2vw,38px); letter-spacing:-1.2px; }
+    .section-heading p { color:var(--muted); }
+    .search-wrap input { border-radius:999px; height:48px; padding-left:43px; }
+    .weeks-grid { gap:16px; }
+    .week-card { border:1px solid #e9e9f0; border-radius:18px; padding:23px; box-shadow:0 6px 22px rgba(24,25,45,.025); }
+    .week-card:hover { border-color:#c8c4ff; box-shadow:0 12px 30px rgba(24,25,45,.055); }
+    .week-number { color:var(--blue); background:var(--blue-soft); border-radius:13px; }
+    .week-title h3 { color:#171923; }
+    .assignment { background:#fafaff; border-color:#efeff5; border-radius:10px; }
+    .assignment:hover { color:#4f46e5; background:#f2f1ff; border-color:#dedbff; }
+    .team-project-card { margin-top:80px; border-radius:22px; border-color:#e9e9f0; box-shadow:var(--shadow); }
+    .project-art { background:radial-gradient(circle at 75% 20%,#8e88ff 0,transparent 34%),linear-gradient(135deg,#171827,#39345f); }
+    .project-course-tag { color:#5148d8; background:#f0efff; }
+    .team-project-copy h2 { color:#171923; }
+    .project-actions a { background:#171923; border-color:#171923; border-radius:999px; padding:0 19px; }
+    .about-panel { margin-top:24px; padding:34px; border-radius:20px; border-color:#e9e9f0; box-shadow:0 8px 30px rgba(24,25,45,.03); }
+    .about-panel h2 { color:#171923; font-size:27px; }
+    .about-panel p { color:var(--muted); }
+    .skill { color:#4e48bd; background:#f2f1ff; border-color:#e5e3ff; border-radius:999px; }
+    footer { margin-top:0; background:#11131d; border:0; color:#c7c8d2; }
+    footer .footer-inner { padding-top:28px; padding-bottom:28px; }
+    .portfolio-intro { display:grid; grid-template-columns:1.1fr .9fr; gap:30px; align-items:center; margin:70px 0 16px; padding:34px; background:white; border:1px solid var(--line); border-radius:22px; }
+    .portfolio-intro h2 { margin:0 0 12px; color:#171923; font-size:28px; letter-spacing:-.8px; }
+    .portfolio-intro p { margin:0; color:var(--muted); font-size:14px; line-height:1.85; }
+    .intro-note { padding:22px; border-radius:16px; background:#f4f3ff; color:#514b9d; font-size:14px; line-height:1.8; }
+    .project-section { margin-top:76px; }
+    .project-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .project-card { display:flex; flex-direction:column; min-height:220px; padding:24px; background:#fff; border:1px solid var(--line); border-radius:18px; transition:transform .2s ease,border-color .2s ease; }
+    .project-card:hover { transform:translateY(-3px); border-color:#c8c4ff; }
+    .project-icon { width:42px;height:42px;display:grid;place-items:center;margin-bottom:20px;border-radius:13px;background:#f0efff;color:#5148d8;font-weight:800;font-size:18px; }
+    .project-card h3 { margin:0 0 8px;color:#171923;font-size:18px; }
+    .project-card p { margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.7; }
+    .project-card a { margin-top:auto;color:#5148d8;font-size:13px;font-weight:750;text-decoration:none; }
+    .section-heading.compact { margin-top:0; }
+    .contact-panel { display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:26px;padding:30px 34px;background:#171827;color:#fff;border-radius:20px; }
+    .contact-panel h2 { margin:0 0 7px;font-size:25px; }
+    .contact-panel p { margin:0;color:#c5c6d1;font-size:14px; }
+    .contact-panel a { flex:0 0 auto;padding:12px 19px;border-radius:999px;background:#a9a3ff;color:#171827;text-decoration:none;font-size:13px;font-weight:800; }
+    @media (max-width:760px) {
+      .nav-wrap { padding:0 18px; min-height:66px; }
+      .nav-links { gap:13px; }
+      .nav-links a { font-size:12px; }
+      .nav-links a:nth-child(3) { display:none; }
+      .hero-inner { padding:78px 20px 105px; }
+      .hero h1 { letter-spacing:-2px; }
+      .page-main { padding:36px 18px 60px; }
+      .stats { grid-template-columns:1fr; margin-top:-65px; }
+      .stat { min-height:78px; }
+      .portfolio-intro { grid-template-columns:1fr; padding:25px; margin-top:52px; }
+      .project-grid { grid-template-columns:1fr; }
+      .team-project-card { grid-template-columns:1fr; }
+      .team-project-copy { padding:28px; }
+      .about-panel { grid-template-columns:1fr; padding:25px; }
+      .skills { justify-content:flex-start; }
+      .contact-panel { align-items:flex-start; flex-direction:column; padding:26px; }
+      .weeks-grid { grid-template-columns:1fr; }
+      .assignment-list { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:420px) {
+      .nav-links a:nth-child(2) { display:none; }
+      .assignment-list { grid-template-columns:1fr; }
+      .week-card { padding:18px; }
+    }
+
   </style>
 </head>
 <body>
@@ -452,33 +551,71 @@
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="#top" aria-label="Web Programming Portfolio home">
-        <span class="brand-mark">W</span>
-        <span>Web Programming</span>
+        <span class="brand-mark">VB</span>
+        <span>Vishal Bohara</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#assignments">Assignments</a>
+        <a href="#work">Work</a>
+        <a href="#assignments">Coursework</a>
         <a href="#about">About</a>
-        <a href="#readme">README</a>
+        <a class="repo-link" href="https://github.com/vishal01-max" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
   </header>
 
   <section class="hero" id="top">
     <div class="hero-inner">
-      <div class="eyebrow">Learning · Building · Improving</div>
-      <h1>Web Programming<br>Portfolio</h1>
-      <p class="hero-copy">A collection of weekly assignments, exercises and practical projects created while learning the fundamentals of web development.</p>
+      <div class="eyebrow">GACHON UNIVERSITY · SOFTWARE & WEB DEVELOPMENT</div>
+      <h1>Building ideas into<br><em>working experiences.</em></h1>
+      <p class="hero-copy">I’m Vishal Bohara, an undergraduate student at Gachon University exploring software development, AI and the web. This is where I share the projects I build, the skills I practise and the progress behind them.</p>
       <div class="hero-actions">
-        <a class="button button-light" href="#assignments">Explore assignments ↓</a>
+        <a class="button button-light" href="#work">Explore my work ↘</a>
+        <a class="button button-outline" href="https://github.com/vishal01-max" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a>
       </div>
     </div>
   </section>
 
   <main class="page-main" id="main-content">
     <section class="stats" aria-label="Portfolio overview">
-      <div class="stat"><strong>12</strong><span>Learning weeks</span></div>
-      <div class="stat"><strong>72</strong><span>Exercises & resources</span></div>
-      <div class="stat"><strong>03</strong><span>Core technologies</span></div>
+      <div class="stat"><strong>13+</strong><span>Weeks of coursework documented</span></div>
+      <div class="stat"><strong>70+</strong><span>Exercises, labs and resources</span></div>
+      <div class="stat"><strong>03</strong><span>Featured projects and applications</span></div>
+    </section>
+
+    
+    <section class="portfolio-intro" aria-label="Portfolio introduction">
+      <div>
+        <p class="section-kicker">A little about this space</p>
+        <h2>Curiosity first. Practice every week.</h2>
+        <p>This portfolio brings together my university coursework and independent experiments in one place. I enjoy taking a concept, turning it into something people can interact with, and improving it through testing and feedback.</p>
+      </div>
+      <div class="intro-note"><strong>Currently exploring</strong><br>Frontend development · React · JavaScript · APIs · Accessibility · Software and AI</div>
+    </section>
+
+    <section class="project-section" id="work" aria-labelledby="work-title">
+      <div class="section-heading compact">
+        <div><p class="section-kicker">Selected work</p><h2 id="work-title">Projects & experiments</h2><p>A few practical builds from my learning journey.</p></div>
+      </div>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-icon">G</div>
+          <h3>Gaze · Messaging concept</h3>
+          <p>A team project exploring a simple chatting and messaging experience, with a focus on helping people connect.</p>
+          <a href="Team%20Project/index.html">Explore Gaze ↗</a>
+        </article>
+        <article class="project-card">
+          <div class="project-icon">B</div>
+          <h3>Book Search</h3>
+          <p>A browser-based book discovery project that brings search results and book information together.</p>
+          <a href="https://vishal01-max.github.io/webpro-book-search/" target="_blank" rel="noopener noreferrer">Open live application ↗</a>
+        </article>
+        <article class="project-card">
+          <div class="project-icon">JS</div>
+          <h3>Interactive web labs</h3>
+          <p>Hands-on exercises using JavaScript, APIs and React, including a weather dashboard, GitHub lookup and stopwatch.</p>
+          <a href="week12_2/task2.html">Explore React effects lab ↗</a>
+        </article>
+      </div>
     </section>
 
     <section id="assignments">
@@ -706,17 +843,25 @@
 
     <section class="about-panel" id="about">
       <div>
-        <p class="section-kicker">About this portfolio</p>
-        <h2>Learning by building</h2>
-        <p>This portfolio brings together practical coursework from the Web Programming course. It follows the learning journey from HTML structure and CSS styling to JavaScript interactions, APIs and accessible forms. Select any assignment above to view its published page.</p>
+        <p class="section-kicker">About me</p>
+        <h2>Learning with purpose</h2>
+        <p>I’m an undergraduate student at Gachon University with a growing interest in software engineering and AI. I’m building a strong foundation through practical web development, problem-solving and collaborative projects. I value clear thinking, consistent practice and making things that work—not just look finished.</p>
       </div>
       <div class="skills" aria-label="Technologies covered">
-        <span class="skill">HTML</span>
-        <span class="skill">CSS</span>
+        <span class="skill">HTML5</span>
+        <span class="skill">CSS3</span>
         <span class="skill">JavaScript</span>
-        <span class="skill">APIs</span>
+        <span class="skill">React</span>
+        <span class="skill">Web APIs</span>
+        <span class="skill">Git & GitHub</span>
         <span class="skill">Accessibility</span>
       </div>
+    </section>
+
+    
+    <section class="contact-panel" id="contact" aria-label="Contact and GitHub">
+      <div><h2>Let’s connect.</h2><p>Explore the code, follow what I’m building, or get in touch through GitHub.</p></div>
+      <a href="https://github.com/vishal01-max" target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a>
     </section>
 
     <section class="about-panel" id="readme" aria-labelledby="readme-title">
@@ -744,7 +889,7 @@
 
   <footer>
     <div class="footer-inner">
-      <span>Web Programming Portfolio · Weekly Coursework</span>
+      <span>© 2026 Vishal Bohara · Built with HTML, CSS & JavaScript</span>
     </div>
   </footer>
 
