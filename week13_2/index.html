@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Vishal Bohara's Web Programming course archive, Student ID 202637594.">
+<meta name="theme-color" content="#090b10">
+<title>Web Programming | Vishal Bohara</title>
+<style>
+:root{color-scheme:dark;--bg:#090b10;--panel:#11151d;--panel2:#151b25;--line:#27313d;--text:#edf2f7;--muted:#9ba8b7;--accent:#b6f36b;--accent2:#71d9ce;--mono:"IBM Plex Mono",Consolas,monospace;--sans:Inter,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#182333 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.65 var(--sans)}
+a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.skip{position:absolute;left:-999px;top:10px;padding:10px;background:var(--accent);color:#10150b;z-index:20}.skip:focus{left:12px}
+.wrap{width:min(1120px,90%);margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;padding:23px 0;border-bottom:1px solid var(--line);font:10px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.brand{color:var(--text);font-weight:800;letter-spacing:1px}.brand i{color:var(--accent);font-style:normal}.topbar a{color:var(--muted);text-decoration:none}.topbar a:hover{color:var(--accent)}
+.hero{padding:78px 0 64px;display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:end}
+.kicker{font:11px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin:0 0 17px}
+h1{font-size:clamp(48px,8vw,92px);line-height:.96;letter-spacing:-5px;margin:0;max-width:780px}h1 span{color:var(--accent)}
+.lead{max-width:620px;color:var(--muted);font-size:16px;margin:24px 0 0}
+.identity{border:1px solid var(--line);background:linear-gradient(145deg,#151d28,#0f131a);padding:22px;border-radius:12px}
+.identity small{display:block;color:var(--muted);font:10px var(--mono);letter-spacing:1.5px;text-transform:uppercase}.identity strong{display:block;font-size:22px;margin:5px 0 15px}.identity strong:last-child{margin-bottom:0;color:var(--accent);font:17px var(--mono)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 54px}.metric{padding:17px 19px;border:1px solid var(--line);background:#0e1219;border-radius:9px}.metric b{display:block;font-size:25px;color:var(--accent);letter-spacing:-1px}.metric span{font:10px var(--mono);color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:0 0 20px}.section-head h2{font-size:29px;letter-spacing:-1px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.search{width:min(280px,100%);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:11px 13px;color:var(--text);font:12px var(--mono)}.search:focus{outline:2px solid var(--accent);outline-offset:2px}
+.weeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.week{min-width:0;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#131923,#0e1219);overflow:hidden;transition:border-color .2s,transform .2s}.week:hover{border-color:#627e55;transform:translateY(-2px)}
+.week summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:18px}.week summary::-webkit-details-marker{display:none}.week summary:after{content:"+";margin-left:auto;color:var(--accent);font:20px var(--mono)}.week[open] summary:after{content:"−"}
+.num{width:43px;height:43px;display:grid;place-items:center;flex:0 0 auto;border:1px solid #43583a;border-radius:8px;background:#1c2a1a;color:var(--accent);font:12px var(--mono)}
+.week-title{min-width:0}.week-title b{display:block;font-size:15px}.week-title small{display:block;color:var(--muted);font-size:11px}
+.links{padding:0 18px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.task{min-width:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 11px;background:#171e28;border:1px solid #27323f;border-radius:6px;text-decoration:none;color:#dce5ed;font-size:11px;line-height:1.35}.task:after{content:"↗";color:var(--accent2);font-size:13px}.task:hover{border-color:var(--accent2);color:white;background:#1c2830}
+.empty{display:none;margin:18px 0;padding:28px;border:1px dashed var(--line);text-align:center;color:var(--muted)}
+.note{margin:52px 0 0;padding:20px 22px;border-left:3px solid var(--accent);background:#121820;color:var(--muted);font-size:13px}.note b{color:var(--text)}
+footer{margin-top:65px;border-top:1px solid var(--line);padding:24px 0 35px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font:10px var(--mono);letter-spacing:1px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:55px 0 40px;gap:25px}h1{letter-spacing:-3px}.weeks{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.search{width:100%}}
+@media(max-width:480px){.metrics{gap:7px}.metric{padding:12px}.metric b{font-size:20px}.metric span{font-size:8px}.links{grid-template-columns:1fr}.topbar{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#coursework">Skip to assignments</a>
+<header class="wrap">
+<div class="topbar"><a class="brand" href="../index.html">VB<i> / </i>WEB LAB</a><span>Gachon University · 2026</span><a href="https://github.com/vishal01-max/louis0" target="_blank" rel="noopener">GitHub ↗</a></div>
+<section class="hero">
+<div><p class="kicker">Web programming / course archive</p><h1>Build. Test.<br><span>Repeat.</span></h1><p class="lead">A collection of practical exercises, experiments and projects completed during my Web Programming course. Browse the weeks below to explore my progress from HTML fundamentals to interactive React forms.</p></div>
+<aside class="identity"><small>Student</small><strong>Vishal Bohara</strong><small>Student ID</small><strong>202637594</strong></aside>
+</section>
+<div class="metrics"><div class="metric"><b>17</b><span>Course modules</span></div><div class="metric"><b>02–13.1</b><span>Weeks covered</span></div><div class="metric"><b>HTML · CSS · JS</b><span>Core technologies</span></div></div>
+</header>
+<main class="wrap" id="coursework">
+<div class="section-head"><div><p class="kicker">The work archive</p><h2>Course modules</h2><p>Expand a week to open its practical tasks and project pages.</p></div><input class="search" id="filter" type="search" placeholder="Search weeks or tasks…" aria-label="Search weeks or tasks"></div>
+<div class="weeks" id="weeks">
+<details class="week" open><summary><span class="num">02.1</span><span class="week-title"><b>Week 2.1 · HTML foundations</b><small>Structure, elements and semantic content</small></span></summary><div class="links">
+<a class="task" href="../Week%202_1/task1.html">Task 1</a><a class="task" href="../Week%202_1/task2.html">Task 2</a><a class="task" href="../Week%202_1/task3.html">Task 3</a><a class="task" href="../Week%202_1/task4.html">Task 4</a><a class="task" href="../Week%202_1/task5.html">Task 5</a><a class="task" href="../Week%202_1/task6.html">Task 6</a><a class="task" href="../Week%202_1/task7.html">Task 7</a><a class="task" href="../Week%202_1/task8.html">Task 8</a>
+<a class="task" href="../Week%202_1/index.html">Week 2.1 task hub</a></div></details>
+<details class="week"><summary><span class="num">02.2</span><span class="week-title"><b>Week 2.2 · HTML practice</b><small>More HTML elements and page structure</small></span></summary><div class="links">
+<a class="task" href="../Week2_2/task1.html">Task 1</a><a class="task" href="../Week2_2/task2.html">Task 2</a><a class="task" href="../Week2_2/task3.html">Task 3</a><a class="task" href="../Week2_2/task4.html">Task 4</a><a class="task" href="../Week2_2/task5.html">Task 5</a><a class="task" href="../Week2_2/task6.html">Task 6</a><a class="task" href="../Week2_2/task7.html">Task 7</a><a class="task" href="../Week2_2/task8.html">Task 8</a></div></details>
+<details class="week"><summary><span class="num">03</span><span class="week-title"><b>Week 3 · CSS basics</b><small>Styling, layout and visual design</small></span></summary><div class="links">
+<a class="task" href="../Week3/task1.html">Task 1</a><a class="task" href="../Week3/task2.html">Task 2</a><a class="task" href="../Week3/task3.html">Task 3</a><a class="task" href="../Week3/task4.html">Task 4</a><a class="task" href="../Week3/task5.html">Task 5</a><a class="task" href="../Week3/task6.html">Task 6</a><a class="task" href="../Week3/task7.html">Task 7</a><a class="task" href="../Week3/task8.html">Task 8</a></div></details>
+<details class="week"><summary><span class="num">04</span><span class="week-title"><b>Week 4 · JavaScript and DOM</b><small>DOM interaction and scripting exercises</small></span></summary><div class="links">
+<a class="task" href="../Week4/E1.html">Exercise 1</a><a class="task" href="../Week4/E2.html">Exercise 2</a><a class="task" href="../Week4/E3.html">Exercise 3</a><a class="task" href="../Week4/E4.html">Exercise 4</a><a class="task" href="../Week4/E5.html">Exercise 5</a><a class="task" href="../Week4/E6.html">Exercise 6</a><a class="task" href="../Week4/E7.html">Exercise 7</a><a class="task" href="../Week4_1/task1.html">Week 4.1 task</a></div></details>
+<details class="week"><summary><span class="num">05</span><span class="week-title"><b>Week 5 · JavaScript basics</b><small>Variables, functions and interaction</small></span></summary><div class="links">
+<a class="task" href="../week5/task1.html">Task 1</a><a class="task" href="../week5/task2.html">Task 2</a><a class="task" href="../week5/task3.html">Task 3</a><a class="task" href="../week5/task4.html">Task 4</a></div></details>
+<details class="week"><summary><span class="num">05.1</span><span class="week-title"><b>Week 5.1 · JavaScript practice</b><small>Additional programming exercises</small></span></summary><div class="links">
+<a class="task" href="../week5_1/task1.html">Task 1</a><a class="task" href="../week5_1/task2.html">Task 2</a><a class="task" href="../week5_1/task3.html">Task 3</a></div></details>
+<details class="week"><summary><span class="num">06</span><span class="week-title"><b>Week 6 · APIs</b><small>Fetching and working with external data</small></span></summary><div class="links">
+<a class="task" href="../week6/task1.html">API exercise 1</a><a class="task" href="../week6/task2.html">API exercise 2</a><a class="task" href="../week6/task3.html">API exercise 3</a><a class="task" href="../week6/task4.html">API exercise 4</a><a class="task" href="../week6/task5.html">API exercise 5</a><a class="task" href="../week6/task6.html">API exercise 6</a></div></details>
+<details class="week"><summary><span class="num">07</span><span class="week-title"><b>Week 7 · Book Search</b><small>Search application using an API</small></span></summary><div class="links"><a class="task" href="../week7/task1.html">Book Search App</a></div></details>
+<details class="week"><summary><span class="num">08.1</span><span class="week-title"><b>Week 8.1 · HTML forms</b><small>Form elements and validation attributes</small></span></summary><div class="links">
+<a class="task" href="../week8_1/task1.html">Exercise 1</a><a class="task" href="../week8_1/task2.html">Exercise 2</a></div></details>
+<details class="week"><summary><span class="num">08.2</span><span class="week-title"><b>Week 8.2 · JavaScript validation</b><small>Interactive forms and validation logic</small></span></summary><div class="links">
+<a class="task" href="../week8_2/task1.html">Exercise 1</a><a class="task" href="../week8_2/task2.html">Exercise 2</a><a class="task" href="../week8_2/task3.html">Exercise 3</a><a class="task" href="../week8_2/task4.html">Exercise 4</a><a class="task" href="../week8_2/task5.html">Exercise 5</a><a class="task" href="../week8_2/task6.html">Exercise 6</a><a class="task" href="../week8_2/task7.html">Exercise 7</a><a class="task" href="../week8_2/forms%20significance.html">Forms significance</a></div></details>
+<details class="week"><summary><span class="num">09</span><span class="week-title"><b>Week 9 · Accessibility</b><small>Accessible interfaces and evaluation</small></span></summary><div class="links">
+<a class="task" href="../week9/E1.html">Exercise 1</a><a class="task" href="../week9/E2.html">Exercise 2</a><a class="task" href="../week9/E3.html">Exercise 3</a><a class="task" href="../week9/accessibility.html">Accessibility report</a></div></details>
+<details class="week"><summary><span class="num">09.2</span><span class="week-title"><b>Week 9.2 · Performance</b><small>Performance optimization exercises</small></span></summary><div class="links"><a class="task" href="../week9_2/task1.html">Task 1</a><a class="task" href="../week9_2/task2.html">Task 2</a></div></details>
+<details class="week"><summary><span class="num">10.1</span><span class="week-title"><b>Week 10.1 · React fundamentals</b><small>React component and rendering practice</small></span></summary><div class="links"><a class="task" href="../week10_1/task.html">Open exercise</a></div></details>
+<details class="week"><summary><span class="num">10.2</span><span class="week-title"><b>Week 10.2 · React practice</b><small>Coursework and practical implementation</small></span></summary><div class="links"><a class="task" href="../week10_2/exercise.html">Open exercise</a></div></details>
+<details class="week"><summary><span class="num">11.1</span><span class="week-title"><b>Week 11.1 · React components</b><small>Component labs, product cards and live exercises</small></span></summary><div class="links"><a class="task" href="../week11_1/index.html">Task hub</a><a class="task" href="../week11_1/live-exercises.html">Live exercises</a><a class="task" href="../week11_1/product-cards.html">Product cards</a></div></details>
+<details class="week"><summary><span class="num">11.2</span><span class="week-title"><b>Week 11.2 · React state</b><small>State, review and student card labs</small></span></summary><div class="links"><a class="task" href="../week11_2/ReactState-Lab.html">React state lab</a><a class="task" href="../week11_2/React-Review.html">React review</a><a class="task" href="../week11_2/Studentcard.html">Student card</a></div></details>
+<details class="week"><summary><span class="num">12.1</span><span class="week-title"><b>Week 12.1 · React effects</b><small>useEffect and data-driven interfaces</small></span></summary><div class="links"><a class="task" href="../week12_1.html">Week 12.1 assignment</a><a class="task" href="../week12_1/index.html">Task hub</a></div></details>
+<details class="week"><summary><span class="num">12.2</span><span class="week-title"><b>Week 12.2 · API and hooks</b><small>React effects and GitHub user lookup</small></span></summary><div class="links"><a class="task" href="../week12_2/index.html">Task hub</a><a class="task" href="../week12_2/task2.html">GitHub user lookup</a></div></details>
+<details class="week"><summary><span class="num">13.1</span><span class="week-title"><b>Week 13.1 · React forms</b><small>Controlled inputs, validation and form challenges</small></span></summary><div class="links"><a class="task" href="../week13_1/index.html">Open Week 13.1 task hub</a></div></details>
+</div>
+<p class="empty" id="empty">No matching week or task was found.</p>
+<div class="note"><b>How to explore:</b> Select a week and open an activity. Each link leads to a published exercise page in my course repository. Source files are also available on <a href="https://github.com/vishal01-max/louis0" target="_blank" rel="noopener">GitHub</a>.</div>
+</main>
+<footer class="wrap"><span>VISHAL BOHARA · STUDENT 202637594</span><span>WEB PROGRAMMING / COURSE ARCHIVE</span></footer>
+<script>
+const filter=document.getElementById("filter"),cards=[...document.querySelectorAll(".week")],empty=document.getElementById("empty");
+filter.addEventListener("input",()=>{const q=filter.value.trim().toLowerCase();let count=0;cards.forEach(card=>{const match=card.textContent.toLowerCase().includes(q);card.hidden=!match;if(match){count++;if(q)card.open=true}});empty.style.display=count?"none":"block"});
+</script>
+</body>
+</html>
