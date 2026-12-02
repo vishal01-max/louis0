@@ -35,6 +35,17 @@ footer{margin-top:65px;border-top:1px solid var(--line);padding:24px 0 35px;disp
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:55px 0 40px;gap:25px}h1{letter-spacing:-3px}.weeks{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.search{width:100%}}
 @media(max-width:480px){.metrics{gap:7px}.metric{padding:12px}.metric b{font-size:20px}.metric span{font-size:8px}.links{grid-template-columns:1fr}.topbar{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 58px}
+.project-card{border:1px solid #35452f;border-radius:11px;background:linear-gradient(145deg,#19231b,#101710);padding:22px;min-width:0}
+.project-tag{font:10px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.project-card h3{font-size:21px;letter-spacing:-.5px;margin:0 0 8px}
+.project-card p{font-size:13px;color:var(--muted);margin:0 0 18px}
+.project-actions{display:flex;flex-wrap:wrap;gap:8px}
+.project-link{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border-radius:6px;border:1px solid #35452f;background:#202c1e;text-decoration:none;font-size:11px;color:var(--text)}
+.project-link.primary{background:var(--accent);border-color:var(--accent);color:#10150b;font-weight:700}
+.project-link:hover{border-color:var(--accent2)}
+@media(max-width:760px){.projects{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -47,6 +58,32 @@ footer{margin-top:65px;border-top:1px solid var(--line);padding:24px 0 35px;disp
 </section>
 <div class="metrics"><div class="metric"><b>17</b><span>Course modules</span></div><div class="metric"><b>02–13.1</b><span>Weeks covered</span></div><div class="metric"><b>HTML · CSS · JS</b><span>Core technologies</span></div></div>
 </header>
+<main class="wrap">
+<section aria-labelledby="featured-title">
+<div class="section-head"><div><p class="kicker">Selected work</p><h2 id="featured-title">Projects</h2><p>Major projects are shown separately, just like the course archive reference.</p></div></div>
+<div class="projects">
+<article class="project-card">
+<p class="project-tag">GP · Group Project</p>
+<h3>Gaze — Chat & Messaging App</h3>
+<p>A team-built messaging concept focused on helping people connect through a simple chatting experience.</p>
+<div class="project-actions">
+<a class="project-link primary" href="../Team%20Project/index.html">Project Details ↗</a>
+<a class="project-link" href="https://anish123619.github.io/web-programming/team-project/team-project.html" target="_blank" rel="noopener">Live Gaze Website ↗</a>
+<a class="project-link" href="https://github.com/vishal01-max/louis0/tree/main/Team%20Project" target="_blank" rel="noopener">Source Files ↗</a>
+</div>
+</article>
+<article class="project-card">
+<p class="project-tag">PF · Personal Portfolio</p>
+<h3>Vishal Bohara — Portfolio</h3>
+<p>My personal portfolio presenting my profile, skills and web development work.</p>
+<div class="project-actions">
+<a class="project-link primary" href="https://vishal01-max.github.io/portfolio/" target="_blank" rel="noopener">Open Portfolio ↗</a>
+<a class="project-link" href="https://github.com/vishal01-max/portfolio" target="_blank" rel="noopener">Source Repository ↗</a>
+</div>
+</article>
+</div>
+</section>
+</main>
 <main class="wrap" id="coursework">
 <div class="section-head"><div><p class="kicker">The work archive</p><h2>Course modules</h2><p>Expand a week to open its practical tasks and project pages.</p></div><input class="search" id="filter" type="search" placeholder="Search weeks or tasks…" aria-label="Search weeks or tasks"></div>
 <div class="weeks" id="weeks">
