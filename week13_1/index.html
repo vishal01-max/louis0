@@ -3,86 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Week 13 React Forms topics and exercises by Vishal Bohara.">
-<title>Week 13 | React Forms</title>
+<meta name="description" content="Week 13 React Forms and Course Evaluation Form by Vishal Bohara.">
+<title>Week 13.1 | React Forms</title>
 <style>
-:root{--ink:#1c3037;--muted:#63747a;--accent:#087e79;--accent2:#d8f0e8;--line:#dce6e2;--panel:#fff;--bg:#f3f7f5;--shadow:0 8px 24px rgba(27,62,54,.07)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.65 Inter,system-ui,Arial,sans-serif}
-a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:3px solid #e5a65f;outline-offset:3px}
-.skip-link{position:absolute;left:-9999px;top:10px;background:#fff;padding:10px;z-index:10}.skip-link:focus{left:10px}
-.back-button{position:fixed;right:22px;top:18px;z-index:5;border:1px solid rgba(255,255,255,.3);border-radius:8px;background:#fff;color:#164a49;padding:8px 13px;font-weight:800;cursor:pointer}
-.site-header{background:#17383e;color:#fff}.header-inner{max-width:1120px;margin:auto;padding:60px 26px 35px}
-.eyebrow{margin:0 0 12px;color:#9ad9ca;font-size:11px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
-h1{margin:0;font-size:clamp(40px,6vw,62px);line-height:1.04;letter-spacing:-2px}
-.intro{max-width:770px;margin:17px 0 25px;color:#d1dfdc;font-size:15px}
-.page-nav{display:flex;flex-wrap:wrap;gap:8px}.page-nav a{padding:7px 11px;border:1px solid rgba(255,255,255,.2);border-radius:7px;color:#eaf5f1;text-decoration:none;font-size:11px}.page-nav a:hover,.page-nav a[aria-current=page]{background:#d8f0e8;color:#17433f;border-color:#d8f0e8}
-main{max-width:1120px;margin:auto;padding:36px 26px 65px}.resource-panel{padding:23px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:var(--shadow)}
-h2{margin:0 0 5px;color:#1a4245;font-size:25px;letter-spacing:-.5px}.resource-panel>p,.section-lead p{margin:0 0 18px;color:var(--muted);font-size:13px}
-.lab-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(245px,1fr))}
-.lab-card{display:flex;flex-direction:column;padding:20px;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;background:var(--panel);box-shadow:var(--shadow);min-width:0}
-.lab-card h3{margin:0 0 6px;color:#21474a;font-size:16px;line-height:1.4}.lab-card p{margin:0;color:var(--muted);font-size:13px}.lab-card .file-link{margin-top:auto;padding-top:14px}.file-link a{font-size:12px;font-weight:900;text-decoration:none}.file-link a:hover{text-decoration:underline}
-.section-lead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:42px 0 16px}.section-lead h2{margin:0}.section-lead p{margin:3px 0 0}.legend{padding:5px 10px;border:1px solid #b9ded2;border-radius:20px;background:#e8f5ef;color:#17645b;font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}
-.week{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow);overflow:hidden}.week summary{display:flex;align-items:center;gap:14px;padding:17px 20px;cursor:pointer;list-style:none}.week summary::-webkit-details-marker{display:none}.week summary:after{content:"＋";margin-left:auto;color:var(--accent);font-size:20px;font-weight:700}.week[open] summary:after{content:"−"}
-.week-number{display:grid;place-items:center;width:37px;height:37px;border-radius:9px;background:var(--accent2);color:#12645b;font-weight:900}.week-title h3{margin:0;color:#1b4144;font-size:17px}.week-title p{margin:0;color:var(--muted);font-size:11px}.sessions{padding:0 20px 20px}.sessions .lab-card{background:#fbfdfc}
-footer{padding:22px;text-align:center;background:#17383e;color:#c4d7d2;font-size:11px}
-@media(max-width:620px){.header-inner{padding:55px 18px 27px}.back-button{right:12px;top:12px}main{padding:25px 16px 48px}.resource-panel{padding:16px}.section-lead{align-items:start;flex-direction:column}.week summary{padding:14px}.sessions{padding:0 13px 14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{--bg:#101923;--panel:#182634;--panel2:#1e3040;--ink:#edf5f7;--muted:#a9bbc5;--line:#304655;--accent:#64d8bd;--accent2:#122f31}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,Arial,sans-serif}
+a{color:inherit}a:focus-visible{outline:3px solid #f5c46b;outline-offset:4px}
+header{background:linear-gradient(135deg,#142b3b,#173c40);border-bottom:1px solid var(--line)}
+.wrap{width:min(1050px,calc(100% - 40px));margin:auto}
+.hero{padding:65px 0 45px}.eyebrow{margin:0 0 12px;color:var(--accent);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+h1{margin:0;font-size:clamp(40px,7vw,66px);line-height:1.04;letter-spacing:-2px}
+.lead{max-width:690px;color:#c2d3d9;margin:18px 0 0;font-size:16px}
+main{padding:48px 0 70px}.section-kicker{color:var(--accent);font-size:11px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+h2{margin:5px 0 8px;font-size:28px;letter-spacing:-.7px}.sub{margin:0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:25px}
+.card{display:flex;flex-direction:column;min-height:285px;padding:27px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,var(--panel2),var(--panel));box-shadow:0 18px 45px #0003}
+.number{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--accent2);color:var(--accent);font-weight:900}
+.card h3{margin:22px 0 8px;font-size:22px}.card p{margin:0;color:var(--muted);font-size:14px}
+ul{padding-left:19px;color:#c4d3d9;font-size:13px}.action{display:inline-flex;align-items:center;gap:9px;margin-top:auto;padding-top:22px;color:var(--accent);font-weight:900;text-decoration:none}.action:hover{text-decoration:underline}
+.note{margin-top:25px;padding:15px 18px;border:1px solid var(--line);border-radius:12px;color:var(--muted);background:#14212d;font-size:13px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
+@media(max-width:700px){.cards{grid-template-columns:1fr}.hero{padding:48px 0 34px}.card{min-height:250px}}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-<button class="back-button" type="button" onclick="history.back()">Back</button>
-<header class="site-header">
-<div class="header-inner">
-<p class="eyebrow">Vishal Bohara · Web Programming · Gachon University</p>
-<h1>Week 13<br>React Forms</h1>
-<p class="intro">Controlled inputs, select and textarea, checkboxes and radio buttons, one handler for many inputs, and form validation. Each topic and activity opens as a standalone HTML page with its own working JavaScript.</p>
-<nav class="page-nav" aria-label="Course navigation">
-<a href="../index.html">Portfolio home</a>
-<a href="../week12_2/index.html">Week 12 · React Effects</a>
-<a href="index.html" aria-current="page">Week 13 · React Forms</a>
-</nav>
+<header><div class="wrap hero">
+<p class="eyebrow">Vishal Bohara · Gachon University · Web Programming</p>
+<h1>Week 13.1<br>React Forms</h1>
+<p class="lead">Explore the React Forms coursework in two separate formats: a complete task guide and a standalone interactive course evaluation application.</p>
+</div></header>
+<main class="wrap">
+<p class="section-kicker">Week 13.1 · Two learning formats</p>
+<h2>Choose how to explore</h2>
+<p class="sub">The task guide contains the lessons and exercises. The live app is a separate practical form project.</p>
+<div class="cards">
+<article class="card">
+<div class="number">01</div>
+<h3>Week 13 Task Page</h3>
+<p>Study React controlled forms through topic explanations and individual activities.</p>
+<ul><li>Controlled inputs, select and textarea</li><li>Checkboxes, radio buttons and one handler</li><li>Form validation and multi-step registration</li><li>Exercises and homework</li></ul>
+<a class="action" href="./task-page.html">Open Task Page <span aria-hidden="true">→</span></a>
+</article>
+<article class="card">
+<div class="number">02</div>
+<h3>Course Evaluation Form</h3>
+<p>A separate working application for submitting course feedback with form fields and validation.</p>
+<ul><li>Student details and course feedback</li><li>Rating and topic selection</li><li>Required-field validation</li><li>Submission feedback</li></ul>
+<a class="action" href="./homework_01_course_feedback_form.html">Open Live Application <span aria-hidden="true">→</span></a>
+</article>
 </div>
-</header>
-<main id="main-content" tabindex="-1">
-<section class="resource-panel" aria-labelledby="topics-title">
-<h2 id="topics-title">Topics</h2>
-<p>Each topic is a standalone HTML file with its script written inside the page.</p>
-<div class="lab-grid" id="topic-list"></div>
-</section>
-<div class="section-lead"><div><h2>Exercises</h2><p>Choose an activity to open its interactive page.</p></div><div class="legend" aria-label="Exercise status">Interactive</div></div>
-<section class="week-list session-list" id="session-list" aria-label="Week 13 exercise sessions"></section>
+<div class="note">Both entries are separate pages, just like the two Week 13 formats in the reference course archive.</div>
 </main>
-<footer>Vishal Bohara · Web Programming · Gachon University · 2026</footer>
-<script>
-const weekFiles={
- topics:[
- {id:"topic-controlled-inputs",title:"Topic 1 · Controlled text inputs",description:"value + onChange keep React state as the single source of truth.",href:"topic_01_controlled_text_inputs.html"},
- {id:"topic-select-textarea",title:"Topic 2 · Select and textarea",description:"Both are controlled with value + onChange; textarea uses the value prop.",href:"topic_02_select_and_textarea.html"},
- {id:"topic-checkboxes-radios",title:"Topic 3 · Checkboxes and radio buttons",description:"Boolean state, array state and string state for choice inputs.",href:"topic_03_checkboxes_and_radio_buttons.html"},
- {id:"topic-one-handler",title:"Topic 4 · Multiple inputs, one handler",description:"One state object and one handler using e.target.name.",href:"topic_04_multiple_inputs_one_handler.html"},
- {id:"topic-validation",title:"Topic 5 · Form validation",description:"Validate on submit, store errors by field, clear them as the user types.",href:"topic_05_form_validation.html"}
- ],
- sessions:[{name:"Session 1",files:[
- {id:"bio",title:"Exercise 1 · Bio field",description:"A textarea with a 200-character limit and a live count.",href:"exercise_01_bio_field.html"},
- {id:"contact",title:"Exercise 2 · Contact form",description:"Required fields with errors, a thank-you message and a reset.",href:"exercise_02_contact_form.html"},
- {id:"skills",title:"Exercise 3 · Skill picker",description:"Six skill checkboxes with a counter and a warning above 3.",href:"exercise_03_skill_picker.html"},
- {id:"wizard",title:"Challenge · Multi-step registration wizard",description:"Three validated steps, a progress bar, and one state object for all data.",href:"challenge_01_multi_step_registration.html"},
- {id:"feedback",title:"Homework · Course feedback form",description:"Name, 8-digit student ID, star rating, topics and comments with validation.",href:"homework_01_course_feedback_form.html"},
- {id:"portfolio",title:"Portfolio website changes",description:"A practical example of applying controlled form concepts to a portfolio contact form.",href:"portfolio-website-changes.html"}
- ]}]
-};
-const fileCard=file=>`
-<article class="lab-card" id="${file.id}">
-<h3>${file.title}</h3><p>${file.description}</p>
-<p class="file-link"><a href="${encodeURI(file.href)}">Open HTML file</a></p>
-</article>`;
-document.getElementById("topic-list").innerHTML=weekFiles.topics.map(fileCard).join("");
-document.getElementById("session-list").innerHTML=weekFiles.sessions.map((session,index)=>`
-<details id="session-${index+1}" class="week session-details" open>
-<summary><span class="week-number">${index+1}</span><span class="week-title"><h3>${session.name}</h3><p>${session.files.length} files · all activities</p></span></summary>
-<div class="sessions"><div class="lab-grid">${session.files.map(fileCard).join("")}</div></div>
-</details>`).join("");
-</script>
-</body>
-</html>
+<footer><div class="wrap">Vishal Bohara · Web Programming · Gachon University · 2026</div></footer>
+</body></html>
