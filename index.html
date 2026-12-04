@@ -556,6 +556,31 @@
     .personal-site-card a:hover { background:#39345f; }
     @media (max-width:760px) { .personal-site-card { align-items:flex-start; flex-direction:column; padding:25px 22px; } }
 
+  
+    /* React learning showcase */
+    .react-showcase { margin-top:76px; padding:clamp(24px,4vw,42px); background:#11131d; color:#f5f5f7; border-radius:24px; overflow:hidden; }
+    .react-showcase .section-kicker { color:#aaa4ff; }
+    .react-showcase h2 { margin:0; color:#fff; font-size:clamp(27px,3.4vw,38px); letter-spacing:-1.1px; }
+    .react-lead { max-width:680px; margin:10px 0 25px; color:#c4c5d0; font-size:14px; line-height:1.8; }
+    .react-layout { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .react-concepts,.react-demo { min-width:0; padding:22px; border:1px solid #30313f; border-radius:16px; background:#191b28; }
+    .react-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:17px; }
+    .react-tab { padding:8px 12px; color:#d2d2dc; background:#242637; border:1px solid #38394b; border-radius:999px; font:600 12px Arial,sans-serif; cursor:pointer; }
+    .react-tab[aria-pressed="true"] { color:#171827; background:#aaa4ff; border-color:#aaa4ff; }
+    .react-concept-title { margin:0 0 8px; color:#fff; font-size:19px; }
+    .react-concept-copy { min-height:68px; margin:0; color:#c4c5d0; font-size:13px; line-height:1.75; }
+    .react-code { margin:16px 0 0; padding:14px; overflow:auto; color:#c8f2a2; background:#10111a; border:1px solid #30313f; border-radius:10px; font:12px/1.7 Consolas,monospace; white-space:pre-wrap; }
+    .react-demo-label { color:#aaa4ff; font:11px Arial,sans-serif; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; }
+    .counter-number { display:block; margin:12px 0 2px; color:#fff; font-size:54px; font-weight:800; letter-spacing:-2px; }
+    .counter-help { margin:0 0 18px; color:#c4c5d0; font-size:13px; }
+    .counter-actions { display:flex; gap:9px; flex-wrap:wrap; }
+    .counter-actions button { min-height:40px; padding:0 15px; color:#171827; background:#aaa4ff; border:0; border-radius:999px; font-weight:800; cursor:pointer; }
+    .counter-actions button.secondary { color:#eeeef5; background:#303142; }
+    .react-links { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
+    .react-links a { color:#c2bdff; font-size:13px; font-weight:700; text-decoration:none; }
+    .react-links a:hover { text-decoration:underline; }
+    @media(max-width:760px) { .react-layout { grid-template-columns:1fr; } .react-showcase { margin-top:55px; } }
+
   </style>
 </head>
 <body>
@@ -638,6 +663,42 @@
           <p>Hands-on exercises using JavaScript, APIs and React, including a weather dashboard, GitHub lookup and stopwatch.</p>
           <a href="week12_2/task2.html">Explore React effects lab ↗</a>
         </article>
+      </div>
+    </section>
+
+
+    <section class="react-showcase" id="react-learning" aria-labelledby="react-showcase-title">
+      <p class="section-kicker">React learning · Interactive showcase</p>
+      <h2 id="react-showcase-title">Building with components and hooks.</h2>
+      <p class="react-lead">A quick look at the React ideas I’m practicing in coursework: reusable components, props, state and effects. Select a concept to see a short explanation and example.</p>
+      <div class="react-layout">
+        <div class="react-concepts">
+          <div class="react-tabs" role="group" aria-label="React concepts">
+            <button class="react-tab" type="button" data-concept="components" aria-pressed="true">Components</button>
+            <button class="react-tab" type="button" data-concept="props" aria-pressed="false">Props</button>
+            <button class="react-tab" type="button" data-concept="state" aria-pressed="false">useState</button>
+            <button class="react-tab" type="button" data-concept="effects" aria-pressed="false">useEffect</button>
+          </div>
+          <h3 class="react-concept-title" id="reactConceptTitle">Reusable components</h3>
+          <p class="react-concept-copy" id="reactConceptCopy">Components are independent, reusable pieces of a user interface. A page can be composed from smaller parts such as a navigation bar, profile card and project card.</p>
+          <pre class="react-code" id="reactConceptCode">function ProfileCard() {
+  return &lt;article&gt;Vishal Bohara&lt;/article&gt;;
+}</pre>
+        </div>
+        <div class="react-demo">
+          <span class="react-demo-label">Interactive state preview</span>
+          <strong class="counter-number" id="reactCounter" aria-live="polite">0</strong>
+          <p class="counter-help">A small counter to demonstrate how changing state updates what appears on screen.</p>
+          <div class="counter-actions">
+            <button type="button" id="counterIncrease">Increase count +</button>
+            <button type="button" class="secondary" id="counterReset">Reset</button>
+          </div>
+          <div class="react-links">
+            <a href="week11_2/ReactState-Lab.html">React state lab ↗</a>
+            <a href="week12_2/task2.html">React effects lab ↗</a>
+            <a href="week13_1/index.html">React forms lab ↗</a>
+          </div>
+        </div>
       </div>
     </section>
 
