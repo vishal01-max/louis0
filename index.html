@@ -581,6 +581,30 @@
     .react-links a:hover { text-decoration:underline; }
     @media(max-width:760px) { .react-layout { grid-template-columns:1fr; } .react-showcase { margin-top:55px; } }
 
+  
+    .react-app-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .react-panel { min-width:0; padding:22px; border:1px solid #30313f; border-radius:16px; background:#191b28; }
+    .react-panel h3 { margin:0 0 10px; color:#fff; font-size:19px; }
+    .react-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+    .react-tab { padding:8px 12px; color:#d2d2dc; background:#242637; border:1px solid #38394b; border-radius:999px; font:600 12px Arial,sans-serif; cursor:pointer; }
+    .react-tab[aria-pressed="true"] { color:#171827; background:#aaa4ff; border-color:#aaa4ff; }
+    .react-concept-copy { min-height:65px; margin:0; color:#c4c5d0; font-size:13px; line-height:1.75; }
+    .react-code { margin:16px 0 0; padding:14px; overflow:auto; color:#c8f2a2; background:#10111a; border:1px solid #30313f; border-radius:10px; font:12px/1.7 Consolas,monospace; white-space:pre-wrap; }
+    .react-demo-label { color:#aaa4ff; font:11px Arial,sans-serif; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; }
+    .counter-number { display:block; margin:12px 0 2px; color:#fff; font-size:54px; font-weight:800; letter-spacing:-2px; }
+    .counter-help,.react-effect-status { margin:0 0 16px; color:#c4c5d0; font-size:13px; line-height:1.6; }
+    .counter-actions { display:flex; gap:9px; flex-wrap:wrap; }
+    .counter-actions button { min-height:40px; padding:0 15px; color:#171827; background:#aaa4ff; border:0; border-radius:999px; font-weight:800; cursor:pointer; }
+    .counter-actions button.secondary { color:#eeeef5; background:#303142; }
+    .react-prop-preview { display:flex; align-items:center; gap:12px; margin-top:18px; padding:13px; background:#10111a; border:1px solid #30313f; border-radius:12px; }
+    .react-prop-avatar { display:grid; place-items:center; width:38px; height:38px; flex:0 0 38px; color:#171827; background:#aaa4ff; border-radius:50%; font-weight:900; }
+    .react-prop-preview strong { display:block; color:#fff; font-size:13px; }
+    .react-prop-preview small { color:#c4c5d0; font-size:11px; }
+    .react-links { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
+    .react-links a { color:#c2bdff; font-size:13px; font-weight:700; text-decoration:none; }
+    .react-links a:hover { text-decoration:underline; }
+    @media(max-width:760px) { .react-app-grid { grid-template-columns:1fr; } }
+
   </style>
 </head>
 <body>
@@ -668,38 +692,13 @@
 
 
     <section class="react-showcase" id="react-learning" aria-labelledby="react-showcase-title">
-      <p class="section-kicker">React learning · Interactive showcase</p>
-      <h2 id="react-showcase-title">Building with components and hooks.</h2>
-      <p class="react-lead">A quick look at the React ideas I’m practicing in coursework: reusable components, props, state and effects. Select a concept to see a short explanation and example.</p>
-      <div class="react-layout">
-        <div class="react-concepts">
-          <div class="react-tabs" role="group" aria-label="React concepts">
-            <button class="react-tab" type="button" data-concept="components" aria-pressed="true">Components</button>
-            <button class="react-tab" type="button" data-concept="props" aria-pressed="false">Props</button>
-            <button class="react-tab" type="button" data-concept="state" aria-pressed="false">useState</button>
-            <button class="react-tab" type="button" data-concept="effects" aria-pressed="false">useEffect</button>
-          </div>
-          <h3 class="react-concept-title" id="reactConceptTitle">Reusable components</h3>
-          <p class="react-concept-copy" id="reactConceptCopy">Components are independent, reusable pieces of a user interface. A page can be composed from smaller parts such as a navigation bar, profile card and project card.</p>
-          <pre class="react-code" id="reactConceptCode">function ProfileCard() {
-  return &lt;article&gt;Vishal Bohara&lt;/article&gt;;
-}</pre>
-        </div>
-        <div class="react-demo">
-          <span class="react-demo-label">Interactive state preview</span>
-          <strong class="counter-number" id="reactCounter" aria-live="polite">0</strong>
-          <p class="counter-help">A small counter to demonstrate how changing state updates what appears on screen.</p>
-          <div class="counter-actions">
-            <button type="button" id="counterIncrease">Increase count +</button>
-            <button type="button" class="secondary" id="counterReset">Reset</button>
-          </div>
-          <div class="react-links">
-            <a href="week11_2/ReactState-Lab.html">React state lab ↗</a>
-            <a href="week12_2/task2.html">React effects lab ↗</a>
-            <a href="week13_1/index.html">React forms lab ↗</a>
-          </div>
-        </div>
+      <p class="section-kicker">React lab · Built with React 18</p>
+      <h2 id="react-showcase-title">Explore React by interacting.</h2>
+      <p class="react-lead">This section is now powered by real React components and hooks. Explore concepts, change component state, and see how props and effects work together.</p>
+      <div id="react-app">
+        <p class="react-lead">Loading interactive React lab…</p>
       </div>
+      <noscript><p>Enable JavaScript to use the interactive React learning lab.</p></noscript>
     </section>
 
     <section id="assignments">
@@ -988,6 +987,113 @@
       <span>© 2026 Vishal Bohara · Built with HTML, CSS & JavaScript</span>
     </div>
   </footer>
+
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+  <script>
+    (() => {
+      const mount = document.getElementById("react-app");
+      if (!mount || !window.React || !window.ReactDOM) {
+        if (mount) mount.textContent = "The React lab could not load. Please check your internet connection and refresh.";
+        return;
+      }
+
+      const h = React.createElement;
+      const concepts = {
+        components: {
+          label: "Components",
+          title: "Build with reusable components",
+          description: "A component is a reusable piece of UI. A page can be composed from smaller components such as a navigation bar, profile card and project card.",
+          code: "function ProfileCard() {\n  return <article>Vishal Bohara</article>;\n}"
+        },
+        props: {
+          label: "Props",
+          title: "Pass data through props",
+          description: "Props let a parent component provide data to a child. The same component can render different content without repeating its structure.",
+          code: "function ProjectCard({ title }) {\n  return <h3>{title}</h3>;\n}\n\n<ProjectCard title=\"Book Search\" />"
+        },
+        state: {
+          label: "useState",
+          title: "Update the interface with state",
+          description: "useState stores values that can change while the user interacts with a component. Updating state causes React to render the latest value.",
+          code: "const [count, setCount] = useState(0);\n\n<button onClick={() => setCount(count + 1)}>\n  Add\n</button>"
+        },
+        effects: {
+          label: "useEffect",
+          title: "Synchronize with useEffect",
+          description: "useEffect runs side-effect logic after rendering. It can synchronize the component with an external system and can return a cleanup function.",
+          code: "useEffect(() => {\n  document.title = `Count: ${count}`;\n  return () => {\n    document.title = \"Web Programming Portfolio\";\n  };\n}, [count]);"
+        }
+      };
+
+      function ConceptPanel({ active, onSelect }) {
+        const item = concepts[active];
+        return h("div", { className: "react-panel" },
+          h("div", { className: "react-tabs", role: "group", "aria-label": "React concepts" },
+            Object.entries(concepts).map(([key, value]) =>
+              h("button", {
+                key, type: "button", className: "react-tab",
+                "aria-pressed": active === key,
+                onClick: () => onSelect(key)
+              }, value.label)
+            )
+          ),
+          h("h3", null, item.title),
+          h("p", { className: "react-concept-copy" }, item.description),
+          h("pre", { className: "react-code" }, item.code),
+          h("div", { className: "react-prop-preview" },
+            h("span", { className: "react-prop-avatar", "aria-hidden": "true" }, "VB"),
+            h("div", null,
+              h("strong", null, "Vishal Bohara"),
+              h("small", null, "Gachon University · Software & AI")
+            )
+          )
+        );
+      }
+
+      function CounterPanel({ count, onIncrease, onReset, effectMessage }) {
+        return h("div", { className: "react-panel" },
+          h("span", { className: "react-demo-label" }, "Live component state"),
+          h("strong", { className: "counter-number", "aria-live": "polite" }, count),
+          h("p", { className: "counter-help" }, "Change this value to see React re-render the component."),
+          h("div", { className: "counter-actions" },
+            h("button", { type: "button", onClick: onIncrease }, "Increase count +"),
+            h("button", { type: "button", className: "secondary", onClick: onReset }, "Reset")
+          ),
+          h("p", { className: "react-effect-status", role: "status", "aria-live": "polite", style: { marginTop: "17px" } }, effectMessage),
+          h("div", { className: "react-links" },
+            h("a", { href: "week11_2/ReactState-Lab.html" }, "React state lab ↗"),
+            h("a", { href: "week12_2/task2.html" }, "React effects lab ↗"),
+            h("a", { href: "week13_1/index.html" }, "React forms lab ↗")
+          )
+        );
+      }
+
+      function ReactShowcase() {
+        const [active, setActive] = React.useState("components");
+        const [count, setCount] = React.useState(0);
+        const [effectMessage, setEffectMessage] = React.useState("useEffect is ready. Try changing the counter.");
+        React.useEffect(() => {
+          setEffectMessage(count === 0
+            ? "Effect ran: the counter is reset to zero."
+            : "Effect ran: the counter changed to " + count + ".");
+        }, [count]);
+
+        return h("div", { className: "react-app-grid" },
+          h(ConceptPanel, { active, onSelect: setActive }),
+          h(CounterPanel, {
+            count,
+            onIncrease: () => setCount(value => value + 1),
+            onReset: () => setCount(0),
+            effectMessage
+          })
+        );
+      }
+
+      ReactDOM.createRoot(mount).render(h(ReactShowcase));
+    })();
+  </script>
 
   <script>
     (() => {
