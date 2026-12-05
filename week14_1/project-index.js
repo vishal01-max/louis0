@@ -135,6 +135,11 @@
       ["GitHub-Powered Portfolio", "github-portfolio.html"],
       ["GitHub Repository Explorer", "repository-explorer.html"],
       ["React Fetch API Exercises", "fetch-api-exercises.html"]
+    ]},
+    { code: "EXTRA", title: "Personal Projects", files: [
+      ["My Personal Portfolio", "../personal-portfolio/"],
+      ["Gaze · Messaging Project", "../Team%20Project/index.html"],
+      ["Book Search Application", "https://vishal01-max.github.io/webpro-book-search/"]
     ]}
   ];
 
