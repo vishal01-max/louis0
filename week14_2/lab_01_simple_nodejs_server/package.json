@@ -1,0 +1,14 @@
+{
+  "name": "vishal-week14-node-server",
+  "version": "1.0.0",
+  "description": "Week 14.2 simple HTTP server lab by Bohara Vishal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "Bohara Vishal",
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}
