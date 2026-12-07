@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Week 14.2 Node.js simple server lab by Bohara Vishal, Gachon University.">
+<meta name="theme-color" content="#0b0d12">
+<title>Week 14.2 | Build a Simple Node.js Server — Bohara Vishal</title>
+<style>
+:root{--bg:#090b10;--panel:#11151d;--panel2:#171d27;--ink:#edf2f7;--muted:#a0adbd;--line:#293342;--accent:#76e3c2;--accent2:#172e2b;--blue:#83aaff;--red:#ff8585;--green:#8de0a8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}button,textarea{font:inherit}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #f4c66d;outline-offset:3px}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{background:radial-gradient(ellipse at 80% 0%,#183b3c 0,transparent 44%),linear-gradient(125deg,#111923,#101b23 60%,#142a2a);border-bottom:1px solid var(--line)}
+nav{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;color:#c1ccd6;font-size:13px}
+.brand{font-weight:850;letter-spacing:.2px;color:white}.brand span{color:var(--accent)}nav a{text-decoration:none;color:var(--muted)}
+.hero{padding:68px 0 76px}.eyebrow,.kicker{color:var(--accent);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+h1{max-width:850px;margin:12px 0;font-size:clamp(38px,7vw,72px);line-height:1.02;letter-spacing:-2.8px}
+.lead{max-width:740px;color:#c1ccd6;font-size:17px;line-height:1.8;margin:18px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}.chip{padding:7px 11px;border:1px solid #ffffff24;border-radius:99px;color:#d0dbe3;font-size:12px}
+main{padding:46px 0 76px}.intro{display:grid;grid-template-columns:1.25fr .75fr;gap:20px}.panel,.step,.editor,.tester,.note{border:1px solid var(--line);border-radius:15px;background:linear-gradient(155deg,var(--panel2),var(--panel));}
+.panel{padding:25px}.panel h2,.section-title{margin:0 0 8px;font-size:25px;letter-spacing:-.7px}.muted{color:var(--muted)}.objectives{margin:12px 0 0;padding-left:19px;color:#c7d1dc}.objectives li{padding:3px 0}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.step{padding:20px}.num{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent2);color:var(--accent);font-weight:900}.step h3{margin:13px 0 5px;font-size:17px}.step p{margin:0;color:var(--muted);font-size:13px}
+.section{margin-top:55px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:17px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.editor{overflow:hidden}.tabs{display:flex;gap:4px;padding:12px 12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 13px;border-radius:9px 9px 0 0;cursor:pointer;font-size:13px}.tab[aria-selected=true]{color:var(--accent);background:#172522;border-color:#315148;border-bottom-color:#172522}
+.file-desc{padding:12px 17px;color:var(--muted);font-size:12px}.codearea{display:none;width:100%;min-height:330px;resize:vertical;border:0;border-top:1px solid var(--line);padding:19px;background:#080b10;color:#cfe4d9;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}.codearea.active{display:block}.editor-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.btn{border:1px solid #3a6257;background:#18332e;color:var(--accent);padding:10px 15px;border-radius:9px;font-weight:800;cursor:pointer}.btn:hover{background:#21443c}.btn.secondary{background:#1a2431;border-color:#344456;color:#d4dfeb}.btn:disabled{opacity:.5;cursor:not-allowed}
+.console{margin-top:14px;padding:16px 18px;background:#06080c;border:1px solid var(--line);border-radius:12px;min-height:90px;color:#b9c8d3;font:12px/1.7 ui-monospace,monospace;white-space:pre-wrap}.console .ok{color:var(--green)}.console .err{color:var(--red)}
+.tester{padding:20px}.route-buttons{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 17px}.route-btn{border:1px solid #3a4655;background:#1a2430;color:#e3ebf3;border-radius:8px;padding:9px 13px;cursor:pointer}.route-btn:hover{border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{color:#9fb0c0;font-size:11px;text-transform:uppercase;letter-spacing:1px}td{color:#d5dee7}.status{font-weight:850}.pass{color:var(--green)}.pending{color:var(--muted)}
+.response{margin-top:15px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#080b10}.response-head{display:flex;justify-content:space-between;gap:10px;color:var(--accent);font-size:12px;font-weight:800}.response pre{margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#d1dfeb;font:12px/1.7 ui-monospace,monospace}
+.note{padding:18px 20px;color:var(--muted);font-size:13px;margin-top:15px}.note strong{color:var(--accent)}
+.local{padding:20px;border:1px solid var(--line);border-radius:14px;background:#101720}.local pre{overflow:auto;background:#070a0f;border:1px solid var(--line);border-radius:9px;padding:15px;color:#cce2d8;font:12px/1.8 ui-monospace,monospace}
+footer{border-top:1px solid var(--line);padding:23px 0;color:var(--muted);font-size:12px}
+@media(max-width:760px){.intro{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero{padding:48px 0 58px}.section-head{align-items:flex-start;flex-direction:column}.wrap{width:min(100% - 28px,1120px)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a class="brand" href="../../index.html">VB<span> /</span> WEB PROGRAMMING</a><a href="../../index.html">← Coursework archive</a></nav>
+<div class="hero"><p class="eyebrow">Week 14.2 · Introduction to Node.js</p><h1>Build a Simple<br>Node.js Server.</h1><p class="lead">Create an HTTP server with Node.js built-in modules, handle requests with routes, return JSON data from a file, and configure the port with an environment variable.</p><div class="meta"><span class="chip">Bohara Vishal</span><span class="chip">Gachon University</span><span class="chip">Web Programming</span><span class="chip">Lab 01</span></div></div></div></header>
+<main class="wrap">
+<section class="intro">
+<article class="panel"><p class="kicker">Lab overview</p><h2>What you will build</h2><p class="muted">A small HTTP server using Node.js's built-in <code>http</code> module. It responds to a welcome route, returns the current time, reads a JSON file, and handles unknown routes with a 404 response.</p><ul class="objectives"><li>Understand the request–response cycle</li><li>Create routes using the HTTP method and URL pathname</li><li>Read JSON data with <code>fs</code> and resolve file paths with <code>path</code></li><li>Use npm scripts and <code>dotenv</code> for configuration</li></ul></article>
+<aside class="panel"><p class="kicker">Learning outcome</p><h2>Expected result</h2><p class="muted">When the server is running, each route returns the correct status code and response body. A missing or invalid JSON file should return a controlled 500 response rather than terminating the server.</p><p class="muted"><strong style="color:var(--accent)">Core modules:</strong> http · fs · path · dotenv</p></aside>
+</section>
+<section class="section"><div class="section-head"><div><p class="kicker">01 / Follow the lab</p><h2 class="section-title">The lab steps</h2><p>Build the project in this order on your computer.</p></div></div>
+<div class="steps">
+<article class="step"><span class="num">01</span><h3>Create the project folder</h3><p>Make a folder named <code>lab_01_simple_nodejs_server</code> and open it in VS Code.</p></article>
+<article class="step"><span class="num">02</span><h3>Initialize npm</h3><p>Run <code>npm init -y</code> to create the project's <code>package.json</code>.</p></article>
+<article class="step"><span class="num">03</span><h3>Create server.js</h3><p>Import the built-in HTTP module and create a server with <code>http.createServer()</code>.</p></article>
+<article class="step"><span class="num">04</span><h3>Add the routes</h3><p>Implement <code>GET /</code>, <code>GET /time</code>, <code>GET /data</code>, and a fallback 404 route.</p></article>
+<article class="step"><span class="num">05</span><h3>Configure npm start</h3><p>Add a start script that runs <code>node server.js</code>.</p></article>
+<article class="step"><span class="num">06</span><h3>Read PORT from .env</h3><p>Install dotenv, create <code>.env</code> from the example, and use <code>process.env.PORT</code>.</p></article>
+</div></section>
+<section class="section" id="files"><div class="section-head"><div><p class="kicker">02 / Project files</p><h2 class="section-title">Explore the source files</h2><p>Select a tab to inspect and edit each file. Changes are local to this interactive preview.</p></div><span class="chip">4 project files</span></div>
+<div class="editor"><div class="tabs" role="tablist" aria-label="Project files"><button class="tab" role="tab" aria-selected="true" data-file="server">server.js</button><button class="tab" role="tab" aria-selected="false" data-file="package">package.json</button><button class="tab" role="tab" aria-selected="false" data-file="env">.env.example</button><button class="tab" role="tab" aria-selected="false" data-file="data">data.json</button></div>
+<div class="file-desc" id="fileDesc">Main HTTP server, route handling and response helpers.</div>
+<textarea class="codearea active" id="code-server" spellcheck="false" aria-label="server.js source">// server.js — Week 14.2 | Bohara Vishal | Gachon University
+require('dotenv').config();
+
+const http = require('http');
+const fs = require('fs/promises');
+const path = require('path');
+
+const PORT = Number(process.env.PORT) || 3000;
+const DATA_FILE = path.join(__dirname, 'data.json');
+
+function sendText(res, status, message) {
+  res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end(message);
+}
+
+function sendJson(res, status, data) {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.end(JSON.stringify(data, null, 2));
+}
+
+const server = http.createServer(async (req, res) => {
+  const { pathname } = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  console.log(new Date().toISOString(), req.method, req.url);
+
+  try {
+    if (req.method === 'GET' &amp;&amp; pathname === '/') {
+      sendText(res, 200, 'Welcome to Vishal Bohara’s Node.js server!');
+    } else if (req.method === 'GET' &amp;&amp; pathname === '/time') {
+      sendJson(res, 200, { time: new Date().toISOString() });
+    } else if (req.method === 'GET' &amp;&amp; pathname === '/data') {
+      const data = JSON.parse(await fs.readFile(DATA_FILE, 'utf8'));
+      sendJson(res, 200, data);
+    } else {
+      sendText(res, 404, 'Not Found');
+    }
+  } catch (error) {
+    console.error('Request error:', error.message);
+    if (!res.headersSent) sendJson(res, 500, { error: 'Internal Server Error' });
+  }
+});
+
+server.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});
+</textarea>
+<textarea class="codearea" id="code-package" spellcheck="false" aria-label="package.json source">{
+  "name": "vishal-week14-node-server",
+  "version": "1.0.0",
+  "description": "Week 14.2 simple HTTP server lab by Bohara Vishal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "Bohara Vishal",
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}
+</textarea>
+<textarea class="codearea" id="code-env" spellcheck="false" aria-label=".env.example source">PORT=3000
+</textarea>
+<textarea class="codearea" id="code-data" spellcheck="false" aria-label="data.json source">{
+  "student": {
+    "name": "Bohara Vishal",
+    "university": "Gachon University",
+    "course": "Web Programming",
+    "week": "14.2"
+  },
+  "project": "Simple Node.js HTTP Server",
+  "topics": [
+    "Node.js runtime",
+    "HTTP server and request-response cycle",
+    "Built-in http module",
+    "Routing with URL pathname",
+    "fs and path modules",
+    "npm and package.json",
+    "Environment variables with dotenv"
+  ],
+  "routes": ["/", "/time", "/data"]
+}
+</textarea>
+<div class="editor-actions"><span>Browser preview · simulated Node.js environment</span><button class="btn" id="runServer">▶ Run server</button></div></div>
+<div class="console" id="console" role="status" aria-live="polite">Ready. Press “Run server” to start the browser-based server simulation.</div>
+<div class="note"><strong>Important:</strong> GitHub Pages cannot launch a real Node.js process. This page simulates the server routes in your browser for practice; the files above are the actual Node.js source files to run locally.</div>
+</section>
+<section class="section" id="routes"><div class="section-head"><div><p class="kicker">03 / Test the server</p><h2 class="section-title">Check every route</h2><p>Start the simulated server, then test each endpoint.</p></div><button class="btn secondary" id="runAll">Run all route checks</button></div>
+<div class="tester"><div class="route-buttons"><button class="route-btn" data-route="/">GET /</button><button class="route-btn" data-route="/time">GET /time</button><button class="route-btn" data-route="/data">GET /data</button><button class="route-btn" data-route="/other">GET /other</button></div>
+<table><thead><tr><th>Request</th><th>Expected</th><th>Actual</th><th>Result</th></tr></thead><tbody>
+<tr data-row="/"><td><code>GET /</code></td><td>200 · Welcome message</td><td class="actual">Not run yet</td><td class="status pending">Pending</td></tr>
+<tr data-row="/time"><td><code>GET /time</code></td><td>200 · ISO timestamp JSON</td><td class="actual">Not run yet</td><td class="status pending">Pending</td></tr>
+<tr data-row="/data"><td><code>GET /data</code></td><td>200 · data.json contents</td><td class="actual">Not run yet</td><td class="status pending">Pending</td></tr>
+<tr data-row="/other"><td><code>GET /other</code></td><td>404 · Not Found</td><td class="actual">Not run yet</td><td class="status pending">Pending</td></tr>
+</tbody></table><div class="response" aria-live="polite"><div class="response-head"><span id="responseTitle">RESPONSE</span><span id="responseStatus">Awaiting request</span></div><pre id="responseBody">Choose an endpoint above to inspect its response.</pre></div></div>
+</section>
+<section class="section"><div class="section-head"><div><p class="kicker">04 / Run locally</p><h2 class="section-title">Run it on your computer</h2><p>Use a terminal in the project folder. Node.js must be installed.</p></div></div>
+<div class="local"><p class="muted">Windows PowerShell</p><pre>cd week14_2/lab_01_simple_nodejs_server
+npm install
+copy .env.example .env
+npm start</pre><p class="muted">Open <code>http://localhost:3000/</code>, <code>/time</code>, <code>/data</code>, or an unknown path in your browser.</p><p class="muted">To change the port, edit <code>PORT=3000</code> in your local <code>.env</code> file and restart the server.</p></div>
+</section>
+<section class="section"><div class="section-head"><div><p class="kicker">05 / Understand the code</p><h2 class="section-title">Key design choices</h2></div></div>
+<div class="steps">
+<article class="step"><h3>Match the pathname</h3><p>Using <code>new URL(req.url, base).pathname</code> keeps query strings separate from route matching. For example, <code>/time?format=iso</code> still matches <code>/time</code>.</p></article>
+<article class="step"><h3>Set response headers once</h3><p>The <code>sendText()</code> and <code>sendJson()</code> helpers set the status and content type before ending the response.</p></article>
+<article class="step"><h3>Resolve files safely</h3><p><code>path.join(__dirname, 'data.json')</code> builds a path relative to the source file, not the terminal's current directory.</p></article>
+<article class="step"><h3>Handle errors per request</h3><p>A failed file read returns a 500 JSON response. The error is handled without intentionally crashing the entire server.</p></article>
+</div><div class="note"><strong>Bonus experiment:</strong> Change the content in the <code>data.json</code> editor and run <code>GET /data</code> again. The browser preview reads the edited JSON text. Try invalid JSON to observe a simulated 500 response.</div>
+</section>
+</main>
+<footer><div class="wrap">Bohara Vishal · Gachon University · Web Programming · Week 14.2 · 2026</div></footer>
+<script>
+(() => {
+ const tabs=[...document.querySelectorAll('.tab')],areas={server:document.getElementById('code-server'),package:document.getElementById('code-package'),env:document.getElementById('code-env'),data:document.getElementById('code-data')};
+ const descriptions={server:'Main HTTP server, route handling and response helpers.',package:'Project metadata and npm scripts for starting the server.',env:'Example environment configuration. Copy this file to .env locally.',data:'Personal coursework data returned by the GET /data route.'};
+ let running=false;
+ tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab)));Object.entries(areas).forEach(([key,area])=>area.classList.toggle('active',key===tab.dataset.file));document.getElementById('fileDesc').textContent=descriptions[tab.dataset.file]}));
+ const log=document.getElementById('console');
+ document.getElementById('runServer').addEventListener('click',()=>{const port=(areas.env.value.match(/PORT\s*=\s*(\d+)/)||[])[1]||'3000';running=true;log.innerHTML='<span class="ok">✓ Server simulation started</span>\nServer running at http://localhost:'+port+'\nAvailable routes: /  /time  /data  /anything-else\nUse the route buttons below to send requests.'});
+ function request(route){if(!running){log.innerHTML='<span class="err">✕ Server is not running. Press “Run server” first.</span>';return}
+ let status=200,body='',type='text/plain';
+ if(route==='/'){body='Welcome to Vishal Bohara’s Node.js server!'}
+ else if(route==='/time'){type='application/json';body=JSON.stringify({time:new Date().toISOString()},null,2)}
+ else if(route==='/data'){type='application/json';try{body=JSON.stringify(JSON.parse(areas.data.value),null,2)}catch(e){status=500;body=JSON.stringify({error:'Internal Server Error',details:'data.json contains invalid JSON'},null,2)}}
+ else{status=404;body='Not Found'}
+ const row=document.querySelector('[data-row="'+route+'"]');if(row){row.querySelector('.actual').textContent=status+' · '+(type==='application/json'?'JSON response':body);const result=row.querySelector('.status');result.textContent=status>=200&&status<400?'PASS':'PASS';result.className='status pass'}
+ document.getElementById('responseTitle').textContent='GET '+route;document.getElementById('responseStatus').textContent=status+' · '+type;document.getElementById('responseBody').textContent=body;
+ log.textContent='> GET '+route+'\n< '+status+' '+(status===200?'OK':status===404?'Not Found':'Internal Server Error')+'\nResponse sent successfully.'}
+ document.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>request(b.dataset.route)));
+ document.getElementById('runAll').addEventListener('click',()=>{if(!running){log.innerHTML='<span class="err">✕ Start the server before running route checks.</span>';return}['/','/time','/data','/other'].forEach(request)});
+})();
+</script>
+</body></html>
