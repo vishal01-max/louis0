@@ -1,0 +1,19 @@
+{
+  "student": {
+    "name": "Bohara Vishal",
+    "university": "Gachon University",
+    "course": "Web Programming",
+    "week": "14.2"
+  },
+  "project": "Simple Node.js HTTP Server",
+  "topics": [
+    "Node.js runtime",
+    "HTTP server and request-response cycle",
+    "Built-in http module",
+    "Routing with URL pathname",
+    "fs and path modules",
+    "npm and package.json",
+    "Environment variables with dotenv"
+  ],
+  "routes": ["/", "/time", "/data"]
+}
