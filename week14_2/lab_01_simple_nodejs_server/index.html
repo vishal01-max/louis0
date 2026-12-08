@@ -240,75 +240,63 @@ if (req.method === "POST" && pathname === "/api/contact") {
   </section>
 
   <section class="extension" id="grade-calculator">
-    <p class="eyebrow">Extension 02 · Practice challenge</p>
-    <h2>Student Grade Calculator — Node.js CLI</h2>
-    <p>Build a command-line program that reads five students from <code>students.json</code>, calculates each average, assigns a letter grade, and writes the result to <code>grades.json</code>.</p>
-    <div><span class="tag">fs</span><span class="tag">JSON</span><span class="tag">Arrays</span><span class="tag">Functions</span><span class="tag">CLI</span></div>
-    <h3>1. Input file — students.json</h3>
-    <pre><code>[
-  { "name": "Amina", "scores": [90, 85, 92] },
-  { "name": "Daniel", "scores": [78, 82, 75] },
-  { "name": "Mina", "scores": [96, 94, 98] },
-  { "name": "Leo", "scores": [65, 70, 68] },
-  { "name": "Sara", "scores": [88, 91, 86] }
-]</code></pre>
-    <h3>2. Implementation — grade-calculator.js</h3>
-    <pre><code>const fs = require("fs");
+    <p class="eyebrow">Extension 02 · Functional Node.js application</p>
+    <h2>Student Grade Calculator — Dynamic Node.js CLI</h2>
+    <p>The original fixed-score example has been replaced with an interactive terminal application. You can add students, enter or change subject scores, edit existing records, calculate totals and averages, assign letter grades, check pass/fail status, and save the results to a JSON file. Nothing is hardcoded as the only set of scores.</p>
+    <div><span class="tag">Node.js CLI</span><span class="tag">readline/promises</span><span class="tag">fs</span><span class="tag">JSON</span><span class="tag">Validation</span><span class="tag">CRUD</span></div>
+    <div class="callout"><strong>Interactive menu:</strong> Add student · View results · Edit scores · Remove student · Save results · Exit</div>
+    <h3>1. Run the actual Node.js CLI</h3>
+    <pre><code>cd week14_2/lab_01_simple_nodejs_server
+npm install
+npm run grades</code></pre>
+    <p>This command starts the real Node.js program in your computer's terminal. GitHub Pages cannot execute a Node.js process, so the CLI itself must be run locally.</p>
+    <h3>2. Example terminal session</h3>
+    <pre><code>STUDENT GRADE CALCULATOR
+1. Add student
+2. View all results
+3. Edit student scores
+4. Remove student
+5. Save results
+0. Exit
 
-const students = JSON.parse(
-  fs.readFileSync("students.json", "utf8")
-);
+Choose an option: 1
+Student name: Vishal
+Number of subjects: 3
+Subject 1 name: Mathematics
+Mathematics score (0-100): 95
+Subject 2 name: Programming
+Programming score (0-100): 92
+Subject 3 name: Database
+Database score (0-100): 88
 
-function getGrade(average) {
-  if (average >= 90) return "A";
-  if (average >= 80) return "B";
-  if (average >= 70) return "C";
-  if (average >= 60) return "D";
-  return "F";
-}
+Student added successfully.
 
-const results = students.map(student => {
-  if (!Array.isArray(student.scores) || student.scores.length === 0) {
-    throw new Error("Each student needs at least one score");
-  }
-
-  const average = student.scores.reduce((sum, score) => {
-    if (typeof score !== "number" || score < 0 || score > 100) {
-      throw new Error("Scores must be numbers from 0 to 100");
-    }
-    return sum + score;
-  }, 0) / student.scores.length;
-
-  return {
-    name: student.name,
-    average: Number(average.toFixed(2)),
-    grade: getGrade(average)
-  };
-});
-
-fs.writeFileSync("grades.json", JSON.stringify(results, null, 2));
-console.log("Name       Average   Grade");
-console.log("--------------------------");
-results.forEach(s => {
-  console.log(
-    s.name.padEnd(11) +
-    String(s.average).padEnd(10) +
-    s.grade
-  );
-});
-console.log("\nSaved results to grades.json");</code></pre>
-    <h3>3. Run the challenge</h3>
-    <pre><code>node grade-calculator.js
-cat grades.json</code></pre>
-    <h3>4. Expected output (averages rounded to two decimals)</h3>
-    <table><thead><tr><th>Student</th><th>Average</th><th>Grade</th></tr></thead><tbody>
-      <tr><td>Amina</td><td>89.00</td><td>B</td></tr>
-      <tr><td>Daniel</td><td>78.33</td><td>C</td></tr>
-      <tr><td>Mina</td><td>96.00</td><td>A</td></tr>
-      <tr><td>Leo</td><td>67.67</td><td>D</td></tr>
-      <tr><td>Sara</td><td>88.33</td><td>B</td></tr>
+Vishal | Total: 275/300 | Average: 91.67% | Grade: A | PASS</code></pre>
+    <h3>3. Functional requirements implemented</h3>
+    <ul>
+      <li><strong>Add:</strong> enter a student name, any number of subjects, and scores from 0 to 100.</li>
+      <li><strong>Calculate:</strong> total, maximum possible score, average, letter grade and PASS/FAIL automatically.</li>
+      <li><strong>Edit:</strong> select an existing student and change any subject score; results are recalculated immediately.</li>
+      <li><strong>View:</strong> list all students and their calculated results.</li>
+      <li><strong>Remove:</strong> delete a student record after confirmation.</li>
+      <li><strong>Save:</strong> write the latest student records and calculated results to <code>grades.json</code>.</li>
+      <li><strong>Validate:</strong> reject blank names, invalid subject counts, non-numeric scores and scores outside 0–100.</li>
+      <li><strong>Persist:</strong> load previously saved students when the application starts.</li>
+    </ul>
+    <h3>4. Grade scale</h3>
+    <table><thead><tr><th>Average</th><th>Grade</th><th>Status</th></tr></thead><tbody>
+      <tr><td>90–100</td><td>A</td><td>PASS</td></tr><tr><td>80–89.99</td><td>B</td><td>PASS</td></tr><tr><td>70–79.99</td><td>C</td><td>PASS</td></tr><tr><td>60–69.99</td><td>D</td><td>PASS</td></tr><tr><td>Below 60</td><td>F</td><td>FAIL</td></tr>
     </tbody></table>
-    <p><strong>Your task:</strong> Add a class average, sort students from highest to lowest average, and handle a missing or invalid <code>students.json</code> file gracefully.</p>
+    <p class="callout">The program stores each student's subject names and editable scores. The average and grade are calculated from the current scores whenever results are displayed or saved.</p>
+    <h3>5. Project files</h3>
+    <pre><code>lab_01_simple_nodejs_server/
+├── server.js
+├── grade-calculator.js
+├── grades.json          # created when results are saved
+├── package.json
+├── .env.example
+└── data.json</code></pre>
+    <p><a href="https://github.com/vishal01-max/louis0/tree/main/week14_2/lab_01_simple_nodejs_server" target="_blank" rel="noopener noreferrer">Open the complete Week 14.2 project folder on GitHub ↗</a></p>
   </section>
 
   <section class="extension" id="extra-exercises">
